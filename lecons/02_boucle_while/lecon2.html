@@ -148,6 +148,28 @@ button.check:hover { filter: brightness(1.08); }
 .symbols button { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 600; padding: 4px 10px; min-width: 2.4em; }
 .niveau { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 2px solid var(--accent); }
 .niveau h3 { color: var(--accent); }
+
+/* ---------- On le fait ensemble ---------- */
+.tuto { background: var(--paper); border: 2px solid var(--accent); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.tuto-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.tuto-step { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.tuto-bar { height: 8px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+.tuto-bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width 300ms; }
+.tuto-bulle { display: flex; gap: 12px; align-items: flex-start; }
+.tuto-bulle .av { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 1.2rem; }
+.tuto-bulle .txt { min-width: 0; background: var(--accent-soft); border-radius: 4px 14px 14px 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.tuto .code .trou { background: var(--code-num); color: var(--code-bg); border-radius: 4px; padding: 0 4px; font-weight: 700; }
+.tuto-choix { display: flex; flex-direction: column; gap: 8px; }
+.tuto-choix button { text-align: left; font-weight: 400; }
+.tuto-choix button.choisi { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.tuto-saisie { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tuto-saisie input { flex: 1 1 220px; min-width: 0; font-family: var(--font-mono); font-size: 1rem; padding: 8px 12px; border-radius: 8px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+.tuto-saisie input:focus { outline: none; border-color: var(--accent); }
+.tuto-retour { border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.tuto-retour.ok { background: var(--ok-soft); }
+.tuto-retour.ko { background: var(--flame-soft); }
+.tuto-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.tuto .table-wrap td, .tuto .table-wrap th { padding: 6px 10px; }
 .progress { font-weight: 700; padding: 10px 14px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }
 
 .editor-box { padding: 10px 18px 0; }
@@ -206,6 +228,7 @@ footer { color: var(--muted); font-size: 0.85rem; }
     <a href="#forwhile">for ou while ?</a>
     <a href="#exemples">Exemples</a>
     <a href="#erreurs">Erreurs classiques</a>
+    <a href="#ensemble">Ensemble 🤝</a>
     <a href="#exos">Exercices</a>
   </nav>
 </header>
@@ -306,10 +329,17 @@ Décollage !</pre>
   </ul>
 </section>
 
+<section id="ensemble">
+  <div class="part-label">Partie 7 · on le fait ensemble</div>
+  <h2>On le fait ensemble 🤝</h2>
+  <p>Avant les exercices, on avance <b>pas à pas, ensemble</b> : une petite question à la fois. Si tu te trompes, pas de souci, je t'explique et tu réessaies.</p>
+  <div class="tuto" id="tuto" aria-live="polite"></div>
+</section>
+
 <section id="exos">
-  <div class="part-label">Partie 7 · à toi de jouer</div>
+  <div class="part-label">Partie 8 · à toi de jouer</div>
   <h2>Exercices</h2>
-  <p><b>On monte doucement :</b> d'abord des trous à compléter, puis des erreurs à trouver, puis du code guidé, et à la fin, tout seul. Ne saute pas de niveau !</p>
+  <p>Tu as fini la partie <a href="#ensemble">On le fait ensemble 🤝</a> ? Alors, à toi de jouer ! <b>On monte doucement :</b> d'abord des trous à compléter, puis des erreurs à trouver, puis du code guidé, et à la fin, tout seul. Ne saute pas de niveau !</p>
   <p>Écris ton code dans le cadre sombre, puis appuie sur <b>▶ Lancer</b>. Quand tu penses avoir trouvé, appuie sur <b>✔ Vérifier ma réponse</b> : la page teste ton programme et te dit si c'est juste, et sinon ce qui ne va pas. Si tu bloques, demande un indice (il y en a 3 par exercice, du plus vague au plus précis). Après ton premier essai, le <b>mode réponse</b> 📖 te montre une solution expliquée.</p>
   <div class="progress" id="progress" aria-live="polite">Exercices réussis : 0 / 9</div>
   <p class="mini">Astuce : la touche Tab ajoute 4 espaces, et après une ligne qui finit par <code>:</code>, la touche Entrée décale la ligne suivante toute seule.</p>
@@ -1098,5 +1128,109 @@ Décollage !</pre>
       saveInfo.textContent = "Ton code est gardé sur cet appareil. Pour que Claude le voie, utilise « Copier tout mon code ».";
     }
   })();
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  const ETAPES = [{"type": "choix", "titre": "L'idée", "intro": "<p><code>while</code> veut dire <b>« tant que »</b>. Comme dans la vraie vie : 🍫 <b>tant qu'</b>il reste du chocolat, j'en mange un carré.</p>", "code": "chocolat = 3\nwhile chocolat > 0:\n    print(\"Je mange un carré\")\n    chocolat = chocolat - 1\nprint(\"Plus de chocolat !\")", "question": "Combien de fois ce programme affiche-t-il « Je mange un carré » ?", "choix": ["2 fois", "3 fois", "4 fois"], "bonne": 1, "erreurs": {"0": "Compte sur tes doigts : chocolat vaut 3, puis 2, puis 1. À chaque fois, 3 > 0, 2 > 0, 1 > 0 sont vrais…", "2": "Attention : quand chocolat vaut 0, la condition 0 > 0 est fausse. Il n'y a donc pas de 4e tour."}, "bravo": "Oui ! chocolat vaut 3, puis 2, puis 1 : trois tours. Quand il vaut 0, la condition <code>chocolat &gt; 0</code> est fausse et la boucle s'arrête. La condition est <b>revérifiée à chaque tour</b> : c'est tout le secret de <code>while</code>."}, {"type": "saisie", "titre": "Le départ", "intro": "<p>Maintenant, j'ai <b>5 carrés</b> de chocolat 🍫.</p>", "code": "chocolat = ___\nwhile chocolat > 0:\n    print(\"Je mange un carré\")\n    chocolat = chocolat - 1", "question": "Quel nombre va dans le trou pour que le programme affiche 5 fois « Je mange un carré » ?", "bonnes": ["5"], "placeholder": "un nombre", "erreurs": [["^4$", "Avec 4, la boucle ne fait que 4 tours (4, 3, 2, 1). Il en faut 5."], ["^6$", "Avec 6, la boucle fait 6 tours. Un de trop !"]], "aide": "Le nombre de départ, c'est le nombre de carrés. Combien de carrés as-tu ?", "bravo": "Exact ! Le <b>départ</b> de la boucle décide du nombre de tours. C'est l'<b>ingrédient n°1</b> : une variable créée <b>avant</b> la boucle."}, {"type": "saisie", "titre": "La ligne la plus importante", "intro": "<p>Il manque une ligne. Sans elle, <code>chocolat</code> vaut toujours 3, la condition est toujours vraie… et la boucle ne s'arrête <b>jamais</b> 😱 C'est une <b>boucle infinie</b>.</p>", "code": "chocolat = 3\nwhile chocolat > 0:\n    print(\"Je mange un carré\")\n    ___\nprint(\"Plus de chocolat !\")", "question": "Écris la ligne qui enlève 1 carré à chaque tour.", "bonnes": ["chocolat=chocolat-1", "chocolat-=1"], "code_libre": true, "placeholder": "chocolat = …", "erreurs": [["^chocolat-1$", "Presque ! chocolat - 1 calcule le résultat, mais il faut le RANGER dans la variable : chocolat = …"], ["^chocolat=chocolat\\+1$", "Avec + 1, chocolat augmente au lieu de diminuer : la boucle ne s'arrêterait jamais !"], ["^chocolat=1$", "Là, chocolat vaudrait toujours 1 : la boucle tournerait à l'infini. Il faut enlever 1 à la valeur actuelle."]], "aide": "La ligne commence par chocolat = … et utilise l'ancienne valeur de chocolat, moins 1.", "bravo": "Parfait ! <code>chocolat = chocolat - 1</code> : c'est l'<b>ingrédient n°3</b>, la ligne qui <b>change la variable</b>. (Raccourci de pro : <code>chocolat -= 1</code>.)"}, {"type": "saisie", "titre": "La condition", "intro": "<p>On compte vers le haut 🚀 et on veut afficher <b>1, 2, 3, 4, 5</b>.</p><div class='table-wrap'><table><thead><tr><th>En français</th><th>En Python</th></tr></thead><tbody><tr><td>plus grand que</td><td><code>&gt;</code></td></tr><tr><td>plus petit que</td><td><code>&lt;</code></td></tr><tr><td>plus grand ou égal</td><td><code>&gt;=</code></td></tr><tr><td>plus petit ou égal</td><td><code>&lt;=</code></td></tr></tbody></table></div>", "code": "nombre = 1\nwhile nombre ___ 5:\n    print(nombre)\n    nombre = nombre + 1", "question": "Quel symbole va dans le trou ? (On continue tant que nombre est plus petit ou égal à 5.)", "bonnes": ["<="], "placeholder": "un symbole", "erreurs": [["^>=$|^>$", "Fais le test : au départ nombre vaut 1. Est-ce que 1 est plus GRAND que 5 ? Non… donc la boucle ne ferait aucun tour."], ["^<$", "Presque ! Avec <, quand nombre vaut 5, 5 < 5 est faux : le 5 ne s'afficherait pas. Il faut aussi « égal »."], ["^=<$", "Le bon ordre, c'est d'abord le < puis le = : <="], ["^==$", "Avec ==, la condition 1 == 5 est fausse dès le départ : aucun tour."]], "aide": "Plus petit ou égal s'écrit avec deux symboles collés : < puis =.", "bravo": "Bravo ! <code>nombre &lt;= 5</code> : on continue tant que nombre ne dépasse pas 5. C'est l'<b>ingrédient n°2</b>, la <b>condition</b>. Tu connais maintenant les 3 ingrédients d'une boucle while ! 🎉"}, {"type": "choix", "titre": "Les 3 ingrédients", "intro": "<p>Récapitulons. Une boucle <code>while</code> a besoin de 3 ingrédients.</p>", "code": "compte = 10              # ingrédient 1\nwhile compte > 0:        # ingrédient 2\n    print(compte)\n    compte = compte - 1  # ingrédient 3", "question": "Si on oublie l'ingrédient 3 (compte = compte - 1), que se passe-t-il ?", "choix": ["Le programme affiche une erreur", "La boucle ne s'arrête jamais (boucle infinie)", "Rien ne s'affiche"], "bonne": 1, "erreurs": {"0": "Python ne voit pas d'erreur : le code est bien écrit. Mais que vaut compte à chaque tour, s'il ne change jamais ?", "2": "Au premier tour, compte vaut 10 et 10 > 0 est vrai : donc ça affiche bien quelque chose. Et ensuite ?"}, "bravo": "Exactement : compte vaut toujours 10, donc la condition est toujours vraie, et ça affiche 10, 10, 10… à l'infini. C'est le bug n°1 des boucles while !"}, {"type": "saisie", "titre": "Le mot de passe (1/2)", "intro": "<p>Un vrai exemple : on redemande le mot de passe <b>tant qu'il est faux</b> 🔐</p>", "code": "reponse = input(\"Mot de passe ? \")\nwhile reponse ___ \"polytechnique\":\n    print(\"Mot de passe incorrect ❌\")\n    reponse = input(\"Mot de passe ? \")\nprint(\"Accès autorisé 🚀\")", "question": "On reste dans la boucle tant que la réponse est DIFFÉRENTE du bon mot de passe. Quel symbole va dans le trou ?", "bonnes": ["!="], "placeholder": "un symbole", "erreurs": [["^==$", "Avec ==, on resterait dans la boucle tant que le mot de passe est BON. C'est l'inverse !"], ["^=!$", "Le bon ordre, c'est d'abord le ! puis le = : !="], ["^<>$", "Ça marchait dans les très vieilles versions de Python, plus maintenant. En Python, « différent de » s'écrit !="]], "aide": "« Différent de » s'écrit avec un point d'exclamation suivi d'un égal.", "bravo": "Oui ! <code>!=</code> veut dire « différent de ». Tant que la réponse n'est pas « polytechnique », on reste dans la boucle."}, {"type": "choix", "titre": "Le mot de passe (2/2)", "intro": "<p>Toujours le même programme. Dans la boucle, la dernière ligne est <code>reponse = input(\"Mot de passe ? \")</code>.</p>", "code": "reponse = input(\"Mot de passe ? \")\nwhile reponse != \"polytechnique\":\n    print(\"Mot de passe incorrect ❌\")\n    reponse = input(\"Mot de passe ? \")\nprint(\"Accès autorisé 🚀\")", "question": "Pourquoi utilise-t-on while ici, et pas if ?", "choix": ["Parce que if ne marche pas avec du texte", "Parce que if ne vérifie qu'une seule fois, alors que while revérifie à chaque tour et peut redemander", "C'est pareil, on peut mettre l'un ou l'autre"], "bonne": 1, "erreurs": {"0": "if marche très bien avec du texte ! La différence est ailleurs : combien de fois chacun vérifie-t-il ?", "2": "Essaie dans ta tête avec if : le joueur se trompe une fois… le programme lui redemande une fois… et s'il se trompe encore ?"}, "bravo": "Exactement ! <code>if</code> = <b>une seule fois</b>. <code>while</code> = <b>tant que</b>, donc autant de fois qu'il faut. Et cette ligne <code>reponse = input(...)</code> dans la boucle, c'est l'ingrédient 3 : c'est elle qui change la variable."}, {"type": "choix", "titre": "L'ordre des lignes", "intro": "<p>Dernière étape ! On veut afficher les nombres impairs <b>1, 3, 5, 7, 9</b>. Voici deux versions :</p>", "code": "# Version A               # Version B\nnombre = 1                nombre = 1\nwhile nombre < 10:        while nombre < 10:\n    print(nombre)             nombre = nombre + 2\n    nombre = nombre + 2       print(nombre)", "question": "Quelle version affiche bien 1, 3, 5, 7, 9 ?", "choix": ["La version A", "La version B", "Les deux"], "bonne": 0, "erreurs": {"1": "Fais la version B au ralenti : nombre vaut 1, on ajoute 2 AVANT d'afficher… qu'est-ce qui s'affiche en premier ?", "2": "Regarde le premier tour de la version B : nombre passe à 3 avant le print. Le 1 ne s'affiche jamais !"}, "bravo": "Oui ! Dans la version B, on ajoute 2 avant d'afficher : elle affiche 3, 5, 7, 9, 11. <b>L'ordre des lignes dans une boucle compte énormément</b> !"}];
+  const box = document.getElementById("tuto");
+  if (!box) return;
+  const CLE = "lecon2-tuto";
+  let i = 0;
+  try { i = Math.min(parseInt(localStorage.getItem(CLE) || "0", 10) || 0, ETAPES.length); } catch (e) {}
+  const norm = (t) => String(t).replace(/[\u201C\u201D\u00AB\u00BB]/g, '"').replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, "").toLowerCase();
+  const memo = (n) => { try { localStorage.setItem(CLE, String(n)); } catch (e) {} };
+  function codeAvecTrous(code) {
+    const pre = document.createElement("pre"); pre.className = "code";
+    code.split("___").forEach((morceau, k) => {
+      if (k) { const t = document.createElement("span"); t.className = "trou"; t.textContent = " ? "; pre.appendChild(t); }
+      pre.appendChild(document.createTextNode(morceau));
+    });
+    return pre;
+  }
+  function afficher() {
+    box.textContent = "";
+    const top = document.createElement("div"); top.className = "tuto-top";
+    const lab = document.createElement("span"); lab.className = "tuto-step";
+    const bar = document.createElement("div"); bar.className = "tuto-bar"; bar.style.flex = "1 1 160px";
+    const fill = document.createElement("i"); bar.appendChild(fill);
+    top.append(lab, bar); box.appendChild(top);
+    fill.style.width = (100 * i / ETAPES.length) + "%";
+    if (i >= ETAPES.length) {
+      lab.textContent = "Terminé 🎉";
+      const b = document.createElement("div"); b.className = "tuto-bulle";
+      b.innerHTML = "<div class='av'>🤖</div><div class='txt'><p><b>Bravo, on a tout fait ensemble !</b> Tu connais les 3 ingrédients d'une boucle while : le départ, la condition et la ligne qui change la variable.</p><p>Maintenant, <b>à toi de jouer tout seul</b> dans les exercices juste en dessous. Les indices 💡 sont toujours là si tu bloques.</p></div>";
+      const nav = document.createElement("div"); nav.className = "tuto-nav";
+      const go = document.createElement("a"); go.href = "#exos"; go.textContent = "Aller aux exercices ↓"; go.style.fontWeight = "700";
+      const re = document.createElement("button"); re.type = "button"; re.textContent = "Tout refaire depuis le début";
+      re.addEventListener("click", () => { i = 0; memo(0); afficher(); });
+      nav.append(go, re); box.append(b, nav);
+      return;
+    }
+    const e = ETAPES[i];
+    lab.textContent = "Étape " + (i + 1) + " sur " + ETAPES.length + " · " + e.titre;
+    const bulle = document.createElement("div"); bulle.className = "tuto-bulle";
+    const av = document.createElement("div"); av.className = "av"; av.textContent = "🤖";
+    const txt = document.createElement("div"); txt.className = "txt";
+    const intro = document.createElement("div"); intro.innerHTML = e.intro; txt.appendChild(intro);
+    txt.appendChild(codeAvecTrous(e.code));
+    const q = document.createElement("p"); const qb = document.createElement("b"); qb.textContent = "👉 " + e.question; q.appendChild(qb); txt.appendChild(q);
+    bulle.append(av, txt); box.appendChild(bulle);
+    const retour = document.createElement("div"); retour.hidden = true;
+    const nav = document.createElement("div"); nav.className = "tuto-nav";
+    const suivant = document.createElement("button"); suivant.type = "button"; suivant.className = "run"; suivant.textContent = i === ETAPES.length - 1 ? "Terminer 🎉" : "Étape suivante →"; suivant.hidden = true;
+    suivant.addEventListener("click", () => { i++; memo(i); afficher(); box.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    let essais = 0;
+    const montrer = (ok, html) => {
+      retour.hidden = false; retour.className = "tuto-retour " + (ok ? "ok" : "ko"); retour.innerHTML = "";
+      const t = document.createElement("div"); t.className = "fb-title"; t.textContent = ok ? "✅ Bravo, c'est juste !" : "❌ Pas tout à fait… essaie encore !";
+      const d = document.createElement("div"); d.innerHTML = html;
+      retour.append(t, d);
+      if (ok) suivant.hidden = false;
+    };
+    if (e.type === "choix") {
+      const zone = document.createElement("div"); zone.className = "tuto-choix";
+      e.choix.forEach((c, k) => {
+        const b = document.createElement("button"); b.type = "button"; b.textContent = String.fromCharCode(97 + k) + ") " + c;
+        b.addEventListener("click", () => {
+          [...zone.children].forEach(x => x.classList.remove("choisi")); b.classList.add("choisi");
+          if (k === e.bonne) { montrer(true, e.bravo); [...zone.children].forEach(x => x.disabled = true); }
+          else montrer(false, (e.erreurs && e.erreurs[String(k)]) || "Relis bien le code, ligne par ligne.");
+        });
+        zone.appendChild(b);
+      });
+      box.appendChild(zone);
+    } else {
+      const zone = document.createElement("form"); zone.className = "tuto-saisie";
+      const inp = document.createElement("input"); inp.type = "text"; inp.id = "tuto-in-" + i; inp.placeholder = e.placeholder || "ta réponse";
+      ["autocapitalize", "autocomplete", "autocorrect", "spellcheck"].forEach(a => inp.setAttribute(a, "off"));
+      inp.setAttribute("aria-label", e.question);
+      const ok = document.createElement("button"); ok.type = "submit"; ok.className = "check"; ok.textContent = "✔ Vérifier";
+      zone.append(inp, ok);
+      zone.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        const r = norm(inp.value);
+        if (!r) { montrer(false, "Écris ta réponse dans la case 🙂"); return; }
+        if (e.bonnes.some(b => norm(b) === r)) { montrer(true, e.bravo); inp.disabled = true; ok.disabled = true; return; }
+        essais++;
+        const spec = (e.erreurs || []).find(([motif]) => new RegExp(motif).test(r));
+        let msg = spec ? spec[1] : "Ce n'est pas encore ça.";
+        if (essais >= 2 && e.aide) msg += "<br>💡 <b>Coup de pouce :</b> " + e.aide;
+        if (essais >= 4) msg += "<br>🙂 La réponse était : <code>" + e.bonnes[0].replace(/</g, "&lt;") + "</code>. Écris-la pour continuer !";
+        montrer(false, msg);
+      });
+      box.appendChild(zone);
+    }
+    box.append(retour, nav);
+    nav.appendChild(suivant);
+    if (i > 0) {
+      const prec = document.createElement("button"); prec.type = "button"; prec.textContent = "← Étape précédente";
+      prec.addEventListener("click", () => { i--; memo(i); afficher(); });
+      nav.appendChild(prec);
+    }
+  }
+  afficher();
 })();
 </script>
