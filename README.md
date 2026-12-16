@@ -33,8 +33,17 @@ Entrer à **Polytechnique (l'X)** et/ou au **MIT**.
 ### Étape 2 — Algorithmique (Prologin, olympiades)
 - [ ] À venir
 
-### Étape 3 — D'autres langages
-- [ ] C
+### Étape 3 — D'autres langages (par ordre de priorité)
+Chaque leçon se fait en 🐍 Python, avec un bonus « Et dans les autres langages ? » dans les langages prioritaires.
+
+| Priorité | Langage | Pourquoi |
+|---|---|---|
+| 1 | 🐍 Python | apprendre, sciences, IA, concours |
+| 2 | ⚙️ C / C++ (Arduino) | électronique, robots, rapidité (MIT) |
+| 3 | 🌐 JavaScript | sites web, jeux dans le navigateur |
+| 4 | 🧮 OCaml | au programme de prépa (l'X) |
+| 5 | ☕ Java | grosses applis, Android |
+
 - [ ] ⏳ Arduino (C/C++ pour l'électronique et les robots 🤖)
   - [ ] Leçon 1 : allumer des LED → [`lecons/arduino_01_led`](lecons/arduino_01_led) · [version interactive 🤖](https://claude.ai/artifact/61nkZPADg8DeYGLrkDXQTe)
 - [ ] JavaScript
