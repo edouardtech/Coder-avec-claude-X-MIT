@@ -30,6 +30,9 @@ Entrer à **Polytechnique (l'X)** et/ou au **MIT**.
 ### 🖼️ Plus tard : travailler avec des images
 - [ ] Ouvrir, modifier et créer des images en Python (quand les bases seront solides : boucles, listes, fonctions)
 
+### 🐶 Projet principal : Mapug, mon chien robot
+- [ ] ⏳ Apprendre Python pour piloter Mapug → [`projets/mapug`](projets/mapug)
+
 ### Étape 2 — Algorithmique (Prologin, olympiades)
 - [ ] À venir
 
