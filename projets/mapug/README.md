@@ -16,5 +16,7 @@ Chaque notion est apprise avec des exemples tirés du robot : pattes, moteurs, a
 - [ ] 6. `time.sleep` : donner le rythme de la marche
 - [ ] 7. Les classes : un objet `Patte`, un objet `Robot`
 
+📅 Le plan sur 1 an : [PLAN.md](PLAN.md)
+
 ## Objectif
 Présenter Mapug à un concours scientifique, en comprenant chaque ligne du code.
