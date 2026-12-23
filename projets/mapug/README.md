@@ -8,7 +8,7 @@
 ## Mon parcours Python pour Mapug
 Chaque notion est apprise avec des exemples tirés du robot : pattes, moteurs, angles, capteurs.
 
-- [ ] 1. La boucle `for` : parcourir les moteurs et les pattes
+- [x] 1. La boucle `for` : parcourir les moteurs et les pattes
 - [ ] 2. La boucle `while` : répéter tant qu'une condition est vraie (capteurs)
 - [ ] 3. Les fonctions : `lever_patte()`, `marcher()`…
 - [ ] 4. Les listes et les dictionnaires : ranger les moteurs et leurs angles
