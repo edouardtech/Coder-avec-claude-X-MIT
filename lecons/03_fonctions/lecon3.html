@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leçon 3 · Les fonctions</title>
+<meta name="claude:search" content="Cours interactif de Python sur les fonctions (def, paramètres, return), pour débutants, avec des exemples tirés d'un chien robot. On lit le cours, on répond à des questions guidées, puis on écrit du code dans des éditeurs qui le lancent et le vérifient. Exercices par niveaux, indices, solutions et bonus dans d'autres langages.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout : un carnet de mission spatiale, une colonne de lecture,
+   chaque exercice est une "étape de mission" avec son propre éditeur. */
+:root {
+  --bg: #f2f5fa;
+  --paper: #ffffff;
+  --ink: #15213a;
+  --muted: #5a6680;
+  --line: #d9e0ec;
+  --accent: #2f5bd3;
+  --accent-soft: #e3eafc;
+  --flame: #d9601c;
+  --flame-soft: #fde9dc;
+  --ok: #18804a;
+  --ok-soft: #dcf3e6;
+  --err: #b4232f;
+  --err-soft: #fbe3e5;
+  --code-bg: #101a2e;
+  --code-ink: #e5ecfa;
+  --code-kw: #ff9e64;
+  --code-fn: #7dcfff;
+  --code-str: #a6e3a1;
+  --code-num: #f9d36b;
+  --code-com: #8090b0;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1322; --paper: #131d33; --ink: #e8eefb; --muted: #9eabc6; --line: #26324d;
+    --accent: #7ea2ff; --accent-soft: #1d2a4d; --flame: #ff8a4c; --flame-soft: #3a2218;
+    --ok: #5fd394; --ok-soft: #143326; --err: #ff7a85; --err-soft: #3a1820;
+    --code-bg: #0a1020; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1322; --paper: #131d33; --ink: #e8eefb; --muted: #9eabc6; --line: #26324d;
+  --accent: #7ea2ff; --accent-soft: #1d2a4d; --flame: #ff8a4c; --flame-soft: #3a2218;
+  --ok: #5fd394; --ok-soft: #143326; --err: #ff7a85; --err-soft: #3a1820;
+  --code-bg: #0a1020; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.6rem; font-weight: 800; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+p { margin: 0; }
+code { font-family: var(--font-mono); font-size: 0.9em; background: var(--accent-soft); color: var(--ink); padding: 1px 6px; border-radius: 5px; }
+a { color: var(--accent); }
+
+/* Bandeau d'ouverture */
+.hero { padding-top: 40px; display: flex; flex-direction: column; gap: 14px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.countdown { font-family: var(--font-mono); font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--muted); }
+.countdown span { display: inline-grid; place-items: center; min-width: 2.1em; height: 2.1em; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); color: var(--ink); }
+.countdown span.go { background: var(--flame); border-color: var(--flame); color: #fff; padding: 0 10px; font-weight: 600; }
+
+/* Sommaire */
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { text-decoration: none; font-size: 0.92rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.toc a:hover, .toc a:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+section { display: flex; flex-direction: column; gap: 14px; }
+.part-label { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Encadrés */
+.note { border-radius: 10px; padding: 14px 16px; background: var(--accent-soft); display: flex; gap: 12px; }
+.note.warn { background: var(--flame-soft); }
+.note > div { min-width: 0; }
+.note b { font-weight: 700; }
+.note .ico { font-size: 1.3rem; line-height: 1.3; }
+
+/* Code (lecture) */
+.code { margin: 0; background: var(--code-bg); color: var(--code-ink); font-family: var(--font-mono); font-size: 0.92rem; line-height: 1.6; padding: 14px 16px; border-radius: 10px; overflow-x: auto; white-space: pre; }
+.k { color: var(--code-kw); } .f { color: var(--code-fn); } .s { color: var(--code-str); } .n { color: var(--code-num); } .c { color: var(--code-com); font-style: italic; }
+.out { margin: 0; font-family: var(--font-mono); font-size: 0.88rem; background: var(--paper); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; white-space: pre; overflow-x: auto; color: var(--ink); }
+.out::before { content: "Ce qui s'affiche :"; display: block; font-family: var(--font-body); font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+
+/* Tableau range */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+td code { white-space: nowrap; }
+
+/* Visualiseur de range */
+.rangeviz { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.rangeviz .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-family: var(--font-mono); font-size: 0.95rem; }
+.rangeviz input { width: 4.2em; font-family: var(--font-mono); font-size: 1rem; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.rangeviz .cells { display: flex; flex-wrap: wrap; gap: 6px; min-height: 36px; }
+.rangeviz .cell { min-width: 36px; height: 36px; padding: 0 6px; display: grid; place-items: center; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-family: var(--font-mono); font-weight: 600; }
+.tr-code { background: var(--code-bg); color: var(--code-ink); border-radius: 10px; padding: 10px 0; font-family: var(--font-mono); font-size: 0.92rem; overflow-x: auto; }
+.tr-code .tl { padding: 2px 14px; white-space: pre; border-left: 4px solid transparent; }
+.tr-code .tl.on { background: rgba(126,162,255,0.22); border-left-color: var(--code-num); }
+.tr-code .ln { color: var(--code-com); margin-right: 12px; }
+.tr-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.tr-panel > div { min-width: 0; }
+.tr-var { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 6px 10px; }
+.tr-out { margin: 0; min-height: 3em; font-family: var(--font-mono); font-size: 0.9rem; background: var(--bg); border-radius: 8px; padding: 6px 10px; white-space: pre-wrap; }
+.tr-msg { font-size: 1rem !important; color: var(--ink) !important; }
+.rangeviz .msg { font-size: 0.9rem; color: var(--muted); }
+
+/* Éditeurs */
+.lab { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.lab-head { padding: 16px 18px 6px; display: flex; flex-direction: column; gap: 8px; }
+.lab-head .title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.stars { font-size: 0.85rem; color: var(--muted); font-family: var(--font-mono); }
+.lab.defi { border-color: var(--flame); }
+.lab.defi .stars { color: var(--flame); font-weight: 600; }
+.lab-head ul { margin: 0; padding-left: 20px; }
+.expected { margin: 0; font-family: var(--font-mono); font-size: 0.85rem; background: var(--bg); border-radius: 8px; padding: 8px 12px; white-space: pre; overflow-x: auto; }
+.expected::before { content: "Résultat attendu :"; display: block; font-family: var(--font-body); font-size: 0.75rem; color: var(--muted); margin-bottom: 2px; }
+details.hint { font-size: 0.95rem; }
+details.hint summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+.hints { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.hints .hint-item { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--accent-soft); font-size: 0.95rem; }
+.hints .hint-item b { color: var(--accent); }
+button.check { background: var(--ok); border-color: var(--ok); color: #fff; }
+button.check:hover { filter: brightness(1.08); }
+.feedback { margin: 0 18px 16px; border-radius: 10px; padding: 12px 14px; font-size: 0.95rem; display: flex; flex-direction: column; gap: 6px; }
+.feedback.ok { background: var(--ok-soft); }
+.feedback.ko { background: var(--flame-soft); }
+.feedback .fb-title { font-weight: 700; }
+.feedback ul { margin: 0; padding-left: 20px; }
+.lab.done { border-color: var(--ok); }
+.badge-ok { font-size: 0.8rem; font-weight: 700; color: var(--ok); }
+.answer { margin: 0 18px 16px; border: 2px dashed var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.answer .ask { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.answer ol { margin: 0; padding-left: 22px; }
+.answer .locked { color: var(--muted); font-size: 0.9rem; }
+.symbols { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 18px 0; align-items: center; }
+.symbols .mini { margin-right: 4px; }
+.symbols button { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 600; padding: 4px 10px; min-width: 2.4em; }
+.niveau { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 2px solid var(--accent); }
+.niveau h3 { color: var(--accent); }
+
+/* ---------- On le fait ensemble ---------- */
+.tuto { background: var(--paper); border: 2px solid var(--accent); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.tuto-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.tuto-step { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.tuto-bar { height: 8px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+.tuto-bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width 300ms; }
+.tuto-bulle { display: flex; gap: 12px; align-items: flex-start; }
+.tuto-bulle .av { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 1.2rem; }
+.tuto-bulle .txt { min-width: 0; background: var(--accent-soft); border-radius: 4px 14px 14px 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.tuto .code .trou { background: var(--code-num); color: var(--code-bg); border-radius: 4px; padding: 0 4px; font-weight: 700; }
+.tuto-choix { display: flex; flex-direction: column; gap: 8px; }
+.tuto-choix button { text-align: left; font-weight: 400; }
+.tuto-choix button.choisi { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.tuto-saisie { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tuto-saisie input { flex: 1 1 220px; min-width: 0; font-family: var(--font-mono); font-size: 1rem; padding: 8px 12px; border-radius: 8px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+.tuto-saisie input:focus { outline: none; border-color: var(--accent); }
+.tuto-retour { border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.tuto-retour.ok { background: var(--ok-soft); }
+.tuto-retour.ko { background: var(--flame-soft); }
+.tuto-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.tuto .table-wrap td, .tuto .table-wrap th { padding: 6px 10px; }
+.progress { font-weight: 700; padding: 10px 14px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }
+
+.editor-box { padding: 10px 18px 0; }
+textarea.editor {
+  width: 100%; min-height: 150px; resize: vertical;
+  background: var(--code-bg); color: var(--code-ink); caret-color: var(--code-num);
+  font-family: var(--font-mono); font-size: 0.95rem; line-height: 1.6;
+  border: 2px solid transparent; border-radius: 10px; padding: 12px 14px;
+  tab-size: 4; white-space: pre; overflow-x: auto;
+}
+textarea.editor:focus { outline: none; border-color: var(--accent); }
+textarea.editor::placeholder { color: var(--code-com); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 18px; }
+button {
+  font-family: var(--font-body); font-size: 0.95rem; font-weight: 700;
+  padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink); cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button.run { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.run:hover { filter: brightness(1.08); }
+button:disabled { opacity: 0.55; cursor: default; }
+.status { font-size: 0.85rem; color: var(--muted); margin-left: auto; }
+.status.saved { color: var(--ok); }
+
+.console { margin: 0 18px 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-family: var(--font-mono); font-size: 0.9rem; white-space: pre-wrap; word-break: break-word; min-height: 2.6em; }
+.console .placeholder { color: var(--muted); font-family: var(--font-body); }
+.console .err { color: var(--err); }
+.console .tip { display: block; margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: var(--err-soft); color: var(--ink); font-family: var(--font-body); white-space: normal; }
+.console .done { color: var(--ok); font-family: var(--font-body); font-size: 0.8rem; }
+.console .in-line { display: inline-flex; gap: 6px; align-items: center; }
+.console input.stdin { font-family: var(--font-mono); font-size: 0.9rem; padding: 3px 8px; border-radius: 6px; border: 2px solid var(--accent); background: var(--paper); color: var(--ink); width: 12em; max-width: 60vw; }
+.console .typed { color: var(--accent); font-weight: 600; }
+
+.mini { font-size: 0.85rem; color: var(--muted); }
+.send-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .countdown span.go { animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: translateY(-2px); } }
+}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Carnet de mission · Python · Leçon 3 · Mapug 🐶</div>
+  <h1>Les <span style="color:var(--accent)">fonctions</span></h1>
+  <p class="lead">Donner un nom à un morceau de code pour le réutiliser. C'est comme apprendre un tour à Mapug : on lui apprend une fois « assis », puis il suffit de dire « assis » !</p>
+  <nav class="toc" aria-label="Sommaire">
+    <a href="#pourquoi">Pourquoi ?</a>
+    <a href="#def">Créer une fonction</a>
+    <a href="#parametres">Les paramètres</a>
+    <a href="#return">return</a>
+    <a href="#exemples">Exemples</a>
+    <a href="#erreurs">Erreurs classiques</a>
+    <a href="#langues">Autres langages 🌍</a>
+    <a href="#ensemble">Ensemble 🤝</a>
+    <a href="#exos">Exercices</a>
+  </nav>
+</header>
+
+<section id="pourquoi">
+  <div class="part-label">Partie 1</div>
+  <h2>À quoi ça sert ?</h2>
+  <p>Pour faire un pas, Mapug doit lever une patte, l'avancer, puis la poser. Pour marcher, il refait ça <b>des centaines de fois</b>, avec ses 4 pattes. Sans fonction, il faudrait recopier les mêmes lignes partout 😩</p>
+  <p>Une <b>fonction</b>, c'est un morceau de code <b>avec un nom</b>. On l'écrit <b>une seule fois</b>, puis on l'utilise autant qu'on veut, juste en l'appelant par son nom.</p>
+  <div class="note"><span class="ico">🐶</span><div>Tu connais déjà des fonctions : <code>print()</code>, <code>input()</code>, <code>range()</code>… Ce sont des fonctions que Python a créées pour toi. Maintenant, tu vas créer <b>les tiennes</b> !</div></div>
+</section>
+
+<section id="def">
+  <div class="part-label">Partie 2</div>
+  <h2>Créer une fonction : <code>def</code></h2>
+<pre class="code"><span class="k">def</span> <span class="f">aboyer</span>():
+    <span class="f">print</span>(<span class="s">"Wouf !"</span>)
+    <span class="f">print</span>(<span class="s">"Wouf wouf !"</span>)</pre>
+  <ul>
+    <li><code>def</code> veut dire « <b>définir</b> » : on crée une fonction ;</li>
+    <li>puis son <b>nom</b> (ici <code>aboyer</code>), des <b>parenthèses</b> <code>()</code> et les <b>deux-points</b> <code>:</code> ;</li>
+    <li>le code de la fonction est <b>décalé</b> de 4 espaces, comme dans une boucle.</li>
+  </ul>
+  <div class="note warn"><span class="ico">⚠️</span><div><b>Définir n'est pas exécuter !</b> Ce code seul n'affiche <b>rien</b>. On a juste appris le tour à Mapug. Pour qu'il le fasse, il faut <b>appeler</b> la fonction, avec son nom et des parenthèses :
+<pre class="code" style="margin-top:8px"><span class="f">aboyer</span>()     <span class="c"># Mapug aboie</span>
+<span class="f">aboyer</span>()     <span class="c"># et encore une fois !</span></pre></div></div>
+</section>
+
+<section id="parametres">
+  <div class="part-label">Partie 3</div>
+  <h2>Les paramètres : donner une information à la fonction</h2>
+  <p>Mapug a 4 pattes. Plutôt que d'écrire 4 fonctions, on en écrit <b>une seule</b>, et on lui dit <b>quelle</b> patte lever :</p>
+<pre class="code"><span class="k">def</span> <span class="f">lever_patte</span>(numero):
+    <span class="f">print</span>(<span class="s">"Je lève la patte"</span>, numero)
+
+<span class="f">lever_patte</span>(<span class="n">1</span>)     <span class="c"># Je lève la patte 1</span>
+<span class="f">lever_patte</span>(<span class="n">3</span>)     <span class="c"># Je lève la patte 3</span></pre>
+  <p><code>numero</code> est un <b>paramètre</b> : une variable qui reçoit la valeur donnée entre parenthèses quand on appelle la fonction. Avec <code>lever_patte(3)</code>, <code>numero</code> vaut 3 pendant que la fonction s'exécute.</p>
+  <p>On peut en mettre plusieurs, séparés par des virgules : <code>def tourner_moteur(moteur, angle):</code></p>
+</section>
+
+<section id="return">
+  <div class="part-label">Partie 4</div>
+  <h2>⭐ <code>return</code> : renvoyer un résultat</h2>
+  <p>C'est <b>la</b> notion la plus importante de cette leçon. Les moteurs STS3215 de Mapug ne comptent pas en degrés : un tour complet (360°) vaut <b>4096 positions</b>. On veut une fonction qui fait la conversion, et qui nous <b>donne</b> le résultat :</p>
+<pre class="code"><span class="k">def</span> <span class="f">position_vers_angle</span>(position):
+    <span class="k">return</span> position * <span class="n">360</span> / <span class="n">4096</span>
+
+angle = <span class="f">position_vers_angle</span>(<span class="n">2048</span>)     <span class="c"># angle vaut 180.0</span>
+<span class="f">print</span>(<span class="s">"Le moteur est à"</span>, angle, <span class="s">"degrés"</span>)</pre>
+  <div class="table-wrap"><table>
+    <thead><tr><th><code>print</code></th><th><code>return</code></th></tr></thead>
+    <tbody>
+      <tr><td><b>affiche</b> à l'écran, pour toi</td><td><b>renvoie</b> une valeur au programme</td></tr>
+      <tr><td>le programme ne peut pas réutiliser le résultat</td><td>on peut le ranger dans une variable, faire un calcul avec, le donner à un moteur…</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><span class="ico">💡</span><div><code>return</code> <b>arrête</b> la fonction tout de suite. Une fonction sans <code>return</code> renvoie <code>None</code>, qui veut dire « rien ».</div></div>
+  <h3>Une fonction qui répond oui ou non</h3>
+  <p>Pour protéger Mapug, on vérifie qu'un angle ne dépasse pas les limites de la patte :</p>
+<pre class="code"><span class="k">def</span> <span class="f">angle_autorise</span>(angle):
+    <span class="k">if</span> angle &lt;= <span class="n">180</span>:
+        <span class="k">return</span> True
+    <span class="k">else</span>:
+        <span class="k">return</span> False</pre>
+</section>
+
+<section id="exemples">
+  <div class="part-label">Partie 5</div>
+  <h2>Exemples à lancer</h2>
+  <p>Appuie sur <b>▶ Lancer</b>, puis modifie le code pour voir ce qui change.</p>
+  <div id="examples"></div>
+</section>
+
+<section id="erreurs">
+  <div class="part-label">Partie 6</div>
+  <h2>Les erreurs classiques</h2>
+  <ul>
+    <li>Oublier les parenthèses à l'appel : <code>aboyer</code> au lieu de <code>aboyer()</code> → rien ne se passe</li>
+    <li>Utiliser <code>print</code> au lieu de <code>return</code> → la fonction renvoie <code>None</code></li>
+    <li>Appeler la fonction <b>avant</b> de l'avoir définie → <code>NameError</code></li>
+    <li>Mettre du code après un <code>return</code> → il n'est jamais exécuté</li>
+    <li>Donner le mauvais nombre de valeurs → <code>TypeError</code></li>
+  </ul>
+</section>
+
+<section id="langues">
+  <div class="part-label">Partie 7 · bonus</div>
+  <h2>🌍 Et dans les autres langages ?</h2>
+  <p>Les fonctions existent dans tous les langages. Voici la même fonction <code>position_vers_angle</code> dans tes langages prioritaires :</p>
+<pre class="code"><span class="c"># 🐍 Python</span>
+<span class="k">def</span> <span class="f">position_vers_angle</span>(position):
+    <span class="k">return</span> position * <span class="n">360</span> / <span class="n">4096</span></pre>
+<pre class="code"><span class="c">// ⚙️ C++ / Arduino</span>
+<span class="k">float</span> <span class="f">position_vers_angle</span>(<span class="k">int</span> position) {
+  <span class="k">return</span> position * <span class="n">360.0</span> / <span class="n">4096</span>;
+}</pre>
+<pre class="code"><span class="c">// 🌐 JavaScript</span>
+<span class="k">function</span> <span class="f">position_vers_angle</span>(position) {
+  <span class="k">return</span> position * <span class="n">360</span> / <span class="n">4096</span>;
+}</pre>
+  <div class="note"><span class="ico">💡</span><div>En C++, on écrit le <b>type</b> de ce que la fonction renvoie (<code>float</code> = nombre à virgule) et le type de chaque paramètre (<code>int</code> = nombre entier). Une fonction qui ne renvoie rien est de type <code>void</code> : c'est pour ça qu'Arduino écrit <code>void setup()</code> et <code>void loop()</code> !</div></div>
+  <h3>🧠 Devine !</h3>
+  <p>Que renvoie <code>doubler(21)</code> ?</p>
+<pre class="code"><span class="k">int</span> <span class="f">doubler</span>(<span class="k">int</span> x) {
+  <span class="k">return</span> x * <span class="n">2</span>;
+}</pre>
+  <details class="hint"><summary>Voir la réponse</summary><p><b>42</b>. C'est l'équivalent de <code>def doubler(x): return x * 2</code> en Python.</p></details>
+</section>
+
+<section id="ensemble">
+  <div class="part-label">Partie 8 · on le fait ensemble</div>
+  <h2>On le fait ensemble 🤝</h2>
+  <p>Avant les exercices, on avance <b>pas à pas, ensemble</b> : une petite question à la fois. Si tu te trompes, pas de souci, je t'explique et tu réessaies.</p>
+  <div class="tuto" id="tuto" aria-live="polite"></div>
+</section>
+
+<section id="exos">
+  <div class="part-label">Partie 9 · à toi de jouer</div>
+  <h2>Exercices</h2>
+  <p>Tu as fini la partie <a href="#ensemble">On le fait ensemble 🤝</a> ? Alors, à toi de jouer ! <b>On monte doucement :</b> d'abord des trous à compléter, puis des erreurs à trouver, puis du code guidé, et à la fin, tout seul. Ne saute pas de niveau !</p>
+  <p>Écris ton code dans le cadre sombre, puis appuie sur <b>▶ Lancer</b>. Quand tu penses avoir trouvé, appuie sur <b>✔ Vérifier ma réponse</b> : la page teste ton programme et te dit si c'est juste, et sinon ce qui ne va pas. Si tu bloques, demande un indice (il y en a 3 par exercice, du plus vague au plus précis). Après ton premier essai, le <b>mode réponse</b> 📖 te montre une solution expliquée.</p>
+  <div class="progress" id="progress" aria-live="polite">Exercices réussis : 0 / 9</div>
+  <p class="mini">Astuce : la touche Tab ajoute 4 espaces, et après une ligne qui finit par <code>:</code>, la touche Entrée décale la ligne suivante toute seule.</p>
+  <div id="exercises"></div>
+</section>
+
+<section class="send-panel" aria-labelledby="send-title">
+  <h3 id="send-title">Quand tu as fini</h3>
+  <p>Reviens dans la conversation avec Claude et écris <b>« corrige »</b>. Claude lira directement ce que tu as écrit ici.</p>
+  <p class="mini" id="save-info">Connexion à la sauvegarde…</p>
+  <div><button id="copy-all">Copier tout mon code</button> <span class="mini" id="copy-msg"></span></div>
+  <textarea id="copy-fallback" hidden readonly style="width:100%;min-height:120px;font-family:var(--font-mono)"></textarea>
+</section>
+
+<footer>Carnet de mission · Leçon 3 · Mapug 🐶 · Objectif X & MIT 🚀</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script>
+(function () {
+  // ---------- Contenu ----------
+  const EXAMPLES = [
+    {
+      "id": "exA",
+      "title": "Exemple A · Apprendre un tour à Mapug",
+      "code": "def aboyer():\n    print(\"Wouf !\")\n    print(\"Wouf wouf !\")\n\naboyer()\naboyer()\n"
+    },
+    {
+      "id": "exB",
+      "title": "Exemple B · Un paramètre + une boucle",
+      "code": "def lever_patte(numero):\n    print(\"Je lève la patte\", numero)\n\nfor patte in range(1, 5):\n    lever_patte(patte)\n"
+    },
+    {
+      "id": "exC",
+      "title": "Exemple C · return : convertir une position en angle",
+      "code": "def position_vers_angle(position):\n    return position * 360 / 4096\n\nangle = position_vers_angle(2048)\nprint(\"Le moteur est à\", angle, \"degrés\")\nprint(\"Un quart de tour :\", position_vers_angle(1024), \"degrés\")\n"
+    },
+    {
+      "id": "exD",
+      "title": "Exemple D · Une fonction qui en appelle d'autres",
+      "code": "def lever_patte(numero):\n    print(\"  ↑ je lève la patte\", numero)\n\ndef poser_patte(numero):\n    print(\"  ↓ je pose la patte\", numero)\n\ndef faire_un_pas(numero):\n    print(\"Pas avec la patte\", numero)\n    lever_patte(numero)\n    poser_patte(numero)\n\nfor patte in range(1, 5):\n    faire_un_pas(patte)\n"
+    }
+  ]
+
+  const EXERCISES = [
+    {
+      "id": "g1",
+      "niveau": 1,
+      "stars": "⭐",
+      "title": "1. Mapug aboie 🐶",
+      "text": "<p>La fonction <code>aboyer</code> est déjà définie. Remplace le <code>___</code> pour <b>l'appeler</b>, et Mapug aboiera.</p>",
+      "start": "def aboyer():\n    print(\"Wouf wouf !\")\n\n___\n",
+      "expected": "Wouf wouf !",
+      "hints": [
+        "Définir une fonction ne l'exécute pas : il faut l'appeler.",
+        "Pour appeler une fonction, on écrit son nom suivi de parenthèses.",
+        "Le trou, c'est aboyer()"
+      ],
+      "solution": "def aboyer():\n    print(\"Wouf wouf !\")\n\naboyer()",
+      "explain": [
+        "def aboyer(): apprend le tour à Mapug.",
+        "aboyer() lui demande de le faire. Sans les parenthèses, rien ne se passe !"
+      ]
+    },
+    {
+      "id": "g2",
+      "niveau": 1,
+      "stars": "⭐",
+      "title": "2. Le paramètre de la patte 🐾",
+      "text": "<p>Remplace le <code>___</code> par le nom du <b>paramètre</b>, pour que le programme affiche la patte 1 puis la patte 3.</p>",
+      "start": "def lever_patte(___):\n    print(\"Je lève la patte\", numero)\n\nlever_patte(1)\nlever_patte(3)\n",
+      "expected": "Je lève la patte 1\nJe lève la patte 3",
+      "hints": [
+        "Le paramètre est la variable qui reçoit le numéro de la patte.",
+        "Regarde le print : quelle variable utilise-t-il ?",
+        "Le trou, c'est numero."
+      ],
+      "solution": "def lever_patte(numero):\n    print(\"Je lève la patte\", numero)\n\nlever_patte(1)\nlever_patte(3)",
+      "explain": [
+        "numero reçoit la valeur donnée à l'appel : 1, puis 3.",
+        "Le nom du paramètre doit être le même que celui utilisé dans la fonction."
+      ]
+    },
+    {
+      "id": "g3",
+      "niveau": 1,
+      "stars": "⭐",
+      "title": "3. Doubler un angle ✖️",
+      "text": "<p>Remplace le <code>___</code> pour que la fonction <b>renvoie</b> le double de l'angle (je vais l'appeler avec plusieurs valeurs pour tester).</p>",
+      "start": "def doubler(angle):\n    ___ angle * 2\n",
+      "expected": "doubler(45)  →  renvoie 90",
+      "hints": [
+        "La fonction ne doit pas afficher le résultat, mais le renvoyer.",
+        "Le mot-clé qui renvoie une valeur commence par r…",
+        "Le trou, c'est return."
+      ],
+      "solution": "def doubler(angle):\n    return angle * 2",
+      "explain": [
+        "return renvoie le résultat à celui qui a appelé la fonction.",
+        "On peut ensuite écrire x = doubler(45), et x vaut 90."
+      ]
+    },
+    {
+      "id": "g4",
+      "niveau": 2,
+      "stars": "⭐⭐",
+      "title": "4. Mapug ne s'assoit pas 🐛",
+      "text": "<p>Ce code devrait faire asseoir Mapug, mais il n'affiche <b>rien</b>. Lance-le, puis trouve le bug.</p>",
+      "start": "def assis():\n    print(\"Mapug s'assoit 🐶\")\n\nassis\n",
+      "expected": "Mapug s'assoit 🐶",
+      "hints": [
+        "La fonction est bien définie. Le problème est dans la dernière ligne.",
+        "Compare la dernière ligne avec la façon d'appeler print() ou input().",
+        "Il manque les parenthèses : assis()"
+      ],
+      "solution": "def assis():\n    print(\"Mapug s'assoit 🐶\")\n\nassis()",
+      "explain": [
+        "Sans parenthèses, Python regarde la fonction sans l'exécuter.",
+        "Avec assis(), on l'appelle vraiment."
+      ]
+    },
+    {
+      "id": "g5",
+      "niveau": 2,
+      "stars": "⭐⭐",
+      "title": "5. L'angle qui vaut None 🐛",
+      "text": "<p>Ce code devrait afficher <code>Angle final : 60</code>, mais il affiche <code>60</code> puis <code>Angle final : None</code>. Trouve le bug et corrige-le.</p>",
+      "start": "def angle_double(angle):\n    print(angle * 2)\n\nresultat = angle_double(30)\nprint(\"Angle final :\", resultat)\n",
+      "expected": "Angle final : 60",
+      "hints": [
+        "None veut dire « rien » : la fonction ne renvoie rien.",
+        "print affiche, mais ne renvoie pas le résultat au programme.",
+        "Remplace print(angle * 2) par return angle * 2."
+      ],
+      "solution": "def angle_double(angle):\n    return angle * 2\n\nresultat = angle_double(30)\nprint(\"Angle final :\", resultat)",
+      "explain": [
+        "Avec return, la fonction renvoie 60, et resultat vaut 60.",
+        "C'est l'erreur n°1 avec les fonctions : print au lieu de return !"
+      ]
+    },
+    {
+      "id": "g6",
+      "niveau": 3,
+      "stars": "⭐⭐",
+      "title": "6. Position → angle 📐",
+      "text": "<p>Les moteurs STS3215 comptent en <b>positions</b> : un tour complet (360°) = 4096 positions. Écris la fonction <code>position_vers_angle(position)</code> qui <b>renvoie</b> l'angle en degrés. Écris le code sous chaque commentaire.</p>",
+      "start": "# 1. Définis la fonction position_vers_angle, avec le paramètre position\n\n# 2. Dedans (décalé) : renvoie position * 360 / 4096\n\n",
+      "expected": "position_vers_angle(2048)  →  renvoie 180.0\nposition_vers_angle(1024)  →  renvoie 90.0",
+      "hints": [
+        "Étape 1 : def position_vers_angle(position):",
+        "Étape 2, décalée de 4 espaces : return …",
+        "return position * 360 / 4096"
+      ],
+      "solution": "def position_vers_angle(position):\n    return position * 360 / 4096",
+      "explain": [
+        "4096 positions = 360°, donc 1 position = 360 / 4096 degré.",
+        "On multiplie la position par cette valeur.",
+        "Avec return, on peut utiliser le résultat ailleurs, par exemple pour l'afficher sur l'écran de contrôle."
+      ]
+    },
+    {
+      "id": "g7",
+      "niveau": 3,
+      "stars": "⭐⭐⭐",
+      "title": "7. L'angle de sécurité 🛡️",
+      "text": "<p>Pour ne pas casser une patte, un moteur doit rester entre <b>0 et 180 degrés</b>. Écris la fonction <code>angle_autorise(angle)</code> qui renvoie <code>True</code> si l'angle est entre 0 et 180 (compris), et <code>False</code> sinon.</p>",
+      "start": "# 1. Définis la fonction angle_autorise, avec le paramètre angle\n\n# 2. Si l'angle est entre 0 et 180 (0 <= angle <= 180) : renvoie True\n\n# 3. Sinon : renvoie False\n\n",
+      "expected": "angle_autorise(90)   →  renvoie True\nangle_autorise(200)  →  renvoie False\nangle_autorise(-10)  →  renvoie False",
+      "hints": [
+        "def angle_autorise(angle): puis un if à l'intérieur (décalé).",
+        "La condition peut s'écrire 0 <= angle <= 180, ou avec and : angle >= 0 and angle <= 180.",
+        "if … : return True, puis else: return False (chaque return décalé sous son if / else)."
+      ],
+      "solution": "def angle_autorise(angle):\n    if 0 <= angle <= 180:\n        return True\n    else:\n        return False",
+      "explain": [
+        "0 <= angle <= 180 vérifie les deux limites en même temps.",
+        "True et False s'écrivent avec une majuscule.",
+        "Version courte de pro : return 0 <= angle <= 180"
+      ]
+    },
+    {
+      "id": "g8",
+      "niveau": 4,
+      "stars": "⭐⭐⭐",
+      "title": "8. Lever toutes les pattes 🐾🐾",
+      "text": "<p>Tout seul ! La fonction <code>lever_patte</code> est donnée. Écris une fonction <code>lever_toutes_les_pattes()</code> qui utilise une <b>boucle for</b> pour lever les pattes 1, 2, 3 et 4. (Je vais l'appeler moi-même pour tester.)</p>",
+      "start": "def lever_patte(numero):\n    print(\"Je lève la patte\", numero)\n\n",
+      "expected": "Je lève la patte 1\nJe lève la patte 2\nJe lève la patte 3\nJe lève la patte 4",
+      "hints": [
+        "Une fonction peut en appeler une autre : dans lever_toutes_les_pattes, tu peux appeler lever_patte.",
+        "def lever_toutes_les_pattes(): puis, décalée dedans, une boucle for qui va de 1 à 4.",
+        "for patte in range(1, 5): puis, décalé deux fois, lever_patte(patte)"
+      ],
+      "solution": "def lever_patte(numero):\n    print(\"Je lève la patte\", numero)\n\ndef lever_toutes_les_pattes():\n    for patte in range(1, 5):\n        lever_patte(patte)",
+      "explain": [
+        "Une fonction peut utiliser une boucle et appeler une autre fonction.",
+        "range(1, 5) donne 1, 2, 3, 4.",
+        "C'est comme ça qu'on construit un robot : de petites fonctions, assemblées dans de plus grandes."
+      ]
+    },
+    {
+      "id": "g9",
+      "niveau": 4,
+      "stars": "🔥 Défi",
+      "defi": true,
+      "title": "9. Le mouvement en douceur 🎯",
+      "text": "<p>Un moteur ne doit pas sauter d'un coup à sa cible : il avance <b>petit à petit</b>. Écris la fonction <code>avancer_vers(actuel, cible, pas)</code> qui renvoie la nouvelle position : on avance de <code>pas</code> vers la cible, <b>sans jamais la dépasser</b>. Ça marche dans les deux sens !</p>",
+      "start": "",
+      "expected": "avancer_vers(100, 200, 30)  →  renvoie 130\navancer_vers(190, 200, 30)  →  renvoie 200   (on ne dépasse pas !)\navancer_vers(200, 100, 30)  →  renvoie 170   (on descend)\navancer_vers(100, 100, 30)  →  renvoie 100",
+      "hints": [
+        "Il y a 3 cas : la cible est au-dessus (actuel < cible), au-dessous (actuel > cible), ou on y est déjà.",
+        "Si actuel < cible : la nouvelle position est actuel + pas… sauf si ça dépasse la cible ! Dans ce cas, on renvoie la cible.",
+        "Pour ne pas dépasser en montant : min(actuel + pas, cible). En descendant : max(actuel - pas, cible)."
+      ],
+      "solution": "def avancer_vers(actuel, cible, pas):\n    if actuel < cible:\n        return min(actuel + pas, cible)\n    elif actuel > cible:\n        return max(actuel - pas, cible)\n    else:\n        return actuel",
+      "explain": [
+        "On regarde d'abord dans quel sens il faut aller.",
+        "min(…, cible) empêche de dépasser la cible en montant ; max(…, cible) en descendant.",
+        "Appelée dans une boucle while, cette fonction fait avancer un moteur en douceur jusqu'à sa cible : c'est la base des mouvements fluides de Mapug !"
+      ]
+    }
+  ]
+
+  // ---------- Stockage ----------
+  let db = null;
+  const LS = "lecon3-";
+  function lsGet(k) { try { return localStorage.getItem(LS + k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(LS + k, v); } catch (e) {} }
+
+  const saveInfo = document.getElementById("save-info");
+  const editors = {};
+  const statuses = {};
+  const pending = {};
+  const lastSaved = {};
+
+  async function saveRemote(id) {
+    if (!db) return;
+    const code = editors[id].value;
+    if (lastSaved[id] === code) return;
+    if (pending[id]) { pending[id].again = true; return; }
+    pending[id] = { again: false };
+    try {
+      await db.doc("reponses/" + id).set({ exercice: id, code: code, misAJour: new Date().toISOString() });
+      lastSaved[id] = code;
+      statuses[id].textContent = "✓ Enregistré pour Claude";
+      statuses[id].className = "status saved";
+    } catch (e) {
+      statuses[id].textContent = "Enregistré sur cet appareil seulement";
+      statuses[id].className = "status";
+    }
+    const again = pending[id].again; pending[id] = null;
+    if (again) saveRemote(id);
+  }
+
+  // ---------- Éditeur ----------
+  // Le Mac et l'iPad remplacent " par “ ” et ' par ’ : Python ne les comprend pas.
+  function cleanCode(s) {
+    return s.replace(/[“”„‟«»″]/g, '"')
+            .replace(/[‘’‚‛′]/g, "'")
+            .replace(/[    ]/g, " ")
+            .replace(/[−–—]/g, "-")
+            .replace(/…/g, "...")
+            .replace(/\t/g, "    ")
+            .replace(/\r\n?/g, "\n");
+  }
+  function setupEditor(ta) {
+    ta.addEventListener("input", () => {
+      const c = cleanCode(ta.value);
+      if (c !== ta.value) {
+        const pos = ta.selectionStart - (ta.value.length - c.length);
+        ta.value = c;
+        ta.setSelectionRange(Math.max(0, pos), Math.max(0, pos));
+      }
+    });
+    ta.addEventListener("keydown", (e) => {
+      if (e.key === "Tab" && !e.shiftKey) {
+        e.preventDefault();
+        ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end");
+        ta.dispatchEvent(new Event("input"));
+      } else if (e.key === "Enter" && !e.isComposing) {
+        const before = ta.value.slice(0, ta.selectionStart);
+        const line = before.slice(before.lastIndexOf("\n") + 1);
+        let indent = (line.match(/^ */) || [""])[0];
+        if (/:\s*(#.*)?$/.test(line)) indent += "    ";
+        e.preventDefault();
+        ta.setRangeText("\n" + indent, ta.selectionStart, ta.selectionEnd, "end");
+        ta.dispatchEvent(new Event("input"));
+      }
+    });
+  }
+
+  // ---------- Exécution Python (Skulpt) ----------
+  function frenchTip(msg) {
+    if (/IndentationError|unexpected indent|expected an indented block|unindent/i.test(msg))
+      return "Problème d'indentation : vérifie que les lignes dans la boucle sont décalées de 4 espaces, et que les autres ne le sont pas.";
+    if (/SyntaxError/i.test(msg))
+      return "Erreur de syntaxe : as-tu oublié les deux-points « : » à la fin du for ou du if ? Une ligne qui devrait être décalée (4 espaces) sous le for ou le if ? Une parenthèse ou un guillemet pas fermé ?";
+    const cap = msg.match(/name '(For|Print|In|If|Range|Input|Int|Else|Elif|While)' is not defined/);
+    if (cap)
+      return "Ton clavier a mis une majuscule à « " + cap[1] + " ». En Python, il faut tout en minuscules : « " + cap[1].toLowerCase() + " ».";
+    if (/NameError/i.test(msg))
+      return "Python ne connaît pas un nom. Vérifie l'orthographe (majuscules comprises) et que la variable est créée avant d'être utilisée.";
+    if (/TypeError/i.test(msg) && /str/i.test(msg))
+      return "Tu mélanges du texte et des nombres. Rappel : input() donne du texte, utilise int(...) pour le transformer en nombre.";
+    if (/ValueError/i.test(msg))
+      return "La valeur tapée ne peut pas être transformée en nombre. Tape un nombre entier, par exemple 7.";
+    if (/TimeLimitError|time limit/i.test(msg))
+      return "Ton programme tourne trop longtemps. Ta boucle a-t-elle beaucoup trop de tours ?";
+    return "";
+  }
+
+
+  // ---------- Vérification automatique ----------
+  const num = (t) => (t.match(/-?\d+/g) || []).map(Number);
+  const linesOf = (out) => out.replace(/\s+$/, "").split("\n").map(l => l.replace(/\s+$/, ""));
+  const plain = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const numberLines = (out) => linesOf(out).filter(l => /\d/.test(l));
+  const lastNum = (out) => { const n = num(out); return n.length ? n[n.length - 1] : null; };
+
+  const needDef = (code, nom) => new RegExp("def\\s+" + nom + "\\s*\\(").test(code) ? null : "Je ne trouve pas « def " + nom + "(...) » dans ton code. Vérifie le nom de la fonction.";
+  const appels = (nom, cas) => cas.map(([a]) => 'print("§§" + repr(' + nom + '(' + a + ')))').join("\n");
+  function resultats(out) { return linesOf(out).filter(l => l.startsWith("§§")).map(l => l.slice(2).trim()); }
+  function teste(nom, cas, out, approx) {
+    const res = resultats(out);
+    for (let k = 0; k < cas.length; k++) {
+      const [args, att] = cas[k], got = res[k];
+      if (got === undefined) return "Je n'ai pas réussi à tester " + nom + "(" + args + ").";
+      if (got === "None") return nom + "(" + args + ") ne renvoie rien (None). As-tu oublié return ? (print affiche, mais ne renvoie pas.)";
+      const ok = approx ? Math.abs(parseFloat(got) - parseFloat(att)) < 1e-6 : got === att;
+      if (!ok) return nom + "(" + args + ") devrait renvoyer " + att + ", et ta fonction renvoie " + got + ".";
+    }
+    return null;
+  }
+  const lignes = (out) => linesOf(out).map(l => l.trim()).filter(l => l && !l.startsWith("§§"));
+  const C3 = [["45", "90"], ["0", "0"], ["-20", "-40"], ["90", "180"]];
+  const C5 = [["30", "60"], ["0", "0"], ["45", "90"]];
+  const C6 = [["2048", "180.0"], ["1024", "90.0"], ["0", "0.0"], ["4096", "360.0"]];
+  const C7 = [["90", "True"], ["200", "False"], ["-10", "False"], ["0", "True"], ["180", "True"], ["181", "False"]];
+  const C9 = [["100, 200, 30", "130"], ["190, 200, 30", "200"], ["200, 100, 30", "170"], ["110, 100, 30", "100"], ["100, 100, 30", "100"], ["0, 4095, 1000", "1000"]];
+  const CHECKS = {
+    g1: { tests: [[]], judge(out, inp, used, code) {
+      const w = needDef(code, "aboyer"); if (w) return w;
+      if (!lignes(out).some(l => plain(l).includes("wouf wouf"))) return "Rien ne s'affiche : la fonction est définie, mais elle n'est pas appelée. Il faut écrire son nom avec des parenthèses.";
+      return null; } },
+    g2: { tests: [[]], judge(out, inp, used, code) {
+      const L = lignes(out).map(plain);
+      if (L.join("|") !== "je leve la patte 1|je leve la patte 3") return "J'attendais « Je lève la patte 1 » puis « Je lève la patte 3 », et ton programme affiche : " + (lignes(out).join(" / ") || "rien") + ".";
+      return null; } },
+    g3: { tests: [{ ajout: appels("doubler", C3) }], judge: (out, inp, used, code) => needDef(code, "doubler") || teste("doubler", C3, out) },
+    g4: { tests: [[]], judge(out, inp, used, code) {
+      if (!lignes(out).some(l => plain(l).includes("mapug s'assoit"))) return "Rien ne s'affiche encore : la fonction n'est pas vraiment appelée. Compare la dernière ligne avec print() ou input().";
+      return null; } },
+    g5: { tests: [{ ajout: appels("angle_double", C5) }], judge(out, inp, used, code) {
+      const w = needDef(code, "angle_double") || teste("angle_double", C5, out); if (w) return w;
+      if (!lignes(out).some(l => plain(l) === "angle final : 60")) return "La fonction est juste 👏 Garde aussi les deux dernières lignes, pour afficher « Angle final : 60 ».";
+      return null; } },
+    g6: { tests: [{ ajout: appels("position_vers_angle", C6) }], judge: (out, inp, used, code) => needDef(code, "position_vers_angle") || teste("position_vers_angle", C6, out, true) },
+    g7: { tests: [{ ajout: appels("angle_autorise", C7) }], judge(out, inp, used, code) {
+      const w = needDef(code, "angle_autorise"); if (w) return w;
+      const res = resultats(out);
+      if (res.some(r => r === "'True'" || r === "'False'")) return "Ta fonction renvoie du texte (\"True\" entre guillemets). Il faut renvoyer True ou False sans guillemets.";
+      return teste("angle_autorise", C7, out); } },
+    g8: { tests: [{ ajout: "lever_toutes_les_pattes()" }], judge(out, inp, used, code) {
+      const w = needDef(code, "lever_toutes_les_pattes"); if (w) return w;
+      if (!/\bfor\b/.test(code)) return "Utilise une boucle for dans ta fonction (c'est le but de l'exercice 😉).";
+      const L0 = lignes(out).filter(l => plain(l).startsWith("je leve la patte")), L = L0.map(plain);
+      const att = ["je leve la patte 1", "je leve la patte 2", "je leve la patte 3", "je leve la patte 4"];
+      if (L.slice(-4).join("|") !== att.join("|")) return "Quand j'appelle lever_toutes_les_pattes(), j'attends les pattes 1, 2, 3, 4, et j'obtiens : " + (L0.slice(-4).join(" / ") || "rien") + ". Vérifie ton range().";
+      return null; } },
+    g9: { tests: [{ ajout: appels("avancer_vers", C9) }], judge: (out, inp, used, code) => needDef(code, "avancer_vers") || teste("avancer_vers", C9, out) },
+  };
+
+  function runSilent(code, inputs) {
+    const queue = inputs.slice(); const total = inputs.length;
+    let out = "";
+    Sk.configure({
+      __future__: Sk.python3,
+      output: (t) => { out += t; if (out.length > 50000) throw new Error("TROP_DE_LIGNES"); },
+      yieldLimit: 100,
+      read: (f) => {
+        if (Sk.builtinFiles === undefined || Sk.builtinFiles.files[f] === undefined) throw "Fichier introuvable : " + f;
+        return Sk.builtinFiles.files[f];
+      },
+      inputfunTakesPrompt: true,
+      inputfun: () => queue.length ? Promise.resolve(queue.shift()) : Promise.reject(new Error("TROP_INPUT")),
+      execLimit: 3000,
+    });
+    return Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code, true))
+      .then(() => ({ out, used: total - queue.length }), (err) => ({ out, used: total - queue.length, err: err && err.toString ? err.toString() : String(err) }));
+  }
+
+  const tried = {}, seen = {};
+  function buildAnswer(item) {
+    const box = document.createElement("div"); box.className = "answer"; box.id = "ans-" + item.id;
+    const h = document.createElement("div"); h.className = "fb-title"; h.textContent = "📖 Mode réponse";
+    const body = document.createElement("div");
+    box.append(h, body);
+    const render = () => {
+      body.textContent = "";
+      if (seen[item.id]) {
+        const pre = document.createElement("pre"); pre.className = "code"; pre.textContent = item.solution;
+        const t = document.createElement("div"); t.textContent = "Explication, ligne par ligne :";
+        const ol = document.createElement("ol");
+        item.explain.forEach(x => { const li = document.createElement("li"); li.textContent = x; ol.appendChild(li); });
+        const tip = document.createElement("p"); tip.className = "mini";
+        tip.textContent = "Ce n'est pas la seule bonne réponse ! Maintenant, efface ton code, recopie la solution sans la regarder, et appuie sur ✔ Vérifier. C'est en l'écrivant toi-même que tu retiens.";
+        body.append(pre, t, ol, tip);
+      } else if (!tried[item.id]) {
+        const p = document.createElement("p"); p.className = "locked";
+        p.textContent = "🔒 La réponse se débloque après ton premier essai avec « ✔ Vérifier ma réponse ».";
+        body.appendChild(p);
+      } else {
+        const ask = document.createElement("div"); ask.className = "ask";
+        const b = document.createElement("button"); b.type = "button"; b.textContent = "Voir la réponse";
+        b.addEventListener("click", () => {
+          ask.textContent = "";
+          const q = document.createElement("span"); q.textContent = "Tu es sûr ? As-tu essayé les 3 indices ? ";
+          const yes = document.createElement("button"); yes.type = "button"; yes.textContent = "Oui, montre-moi";
+          const no = document.createElement("button"); no.type = "button"; no.textContent = "Non, je réessaie 💪";
+          yes.addEventListener("click", () => {
+            seen[item.id] = true; lsSet(item.id + "-sol", "1"); render();
+            if (db) db.doc("reponses/" + item.id).update({ solutionVue: true }).catch(() => {});
+          });
+          no.addEventListener("click", render);
+          ask.append(q, yes, no);
+        });
+        ask.appendChild(b); body.appendChild(ask);
+      }
+    };
+    box._render = render;
+    if (lsGet(item.id + "-sol") === "1") seen[item.id] = true;
+    if (lsGet(item.id + "-tried") === "1") tried[item.id] = true;
+    render();
+    return box;
+  }
+  function markTried(id) {
+    if (tried[id]) return;
+    tried[id] = true; lsSet(id + "-tried", "1");
+    const a = document.getElementById("ans-" + id); if (a && a._render) a._render();
+  }
+
+  const solved = {};
+  function updateProgress() {
+    const n = EXERCISES.filter(e => solved[e.id]).length;
+    const el = document.getElementById("progress");
+    if (el) el.textContent = "Exercices réussis : " + n + " / " + EXERCISES.length + (n === EXERCISES.length ? " 🚀 Mission accomplie !" : "");
+  }
+  function markSolved(id, yes) {
+    solved[id] = yes;
+    const lab = document.getElementById("lab-" + id);
+    if (lab) { lab.classList.toggle("done", yes); lab.querySelector(".badge-ok").hidden = !yes; }
+    updateProgress();
+  }
+
+  async function checkExercise(item, ta, fb) {
+    if (running) return;
+    if (typeof Sk === "undefined") { fb.hidden = false; fb.className = "feedback ko"; fb.textContent = "Le moteur Python ne s'est pas chargé. Recharge la page."; return; }
+    ta.value = cleanCode(ta.value);
+    if (/___/.test(ta.value)) { fb.hidden = false; fb.className = "feedback ko"; fb.textContent = "Il reste des trous ___ à remplir : remplace chaque ___ par le bon code 🙂"; markTried(item.id); return; }
+    if (!ta.value.split("\n").some(l => l.trim() && !l.trim().startsWith("#"))) { fb.hidden = false; fb.className = "feedback ko"; fb.textContent = "Écris d'abord ton code dans le cadre sombre 🙂"; return; }
+    running = true;
+    document.querySelectorAll("button.run, button.check").forEach(b => b.disabled = true);
+    fb.hidden = false; fb.className = "feedback"; fb.textContent = "Je vérifie ton programme…";
+    markTried(item.id);
+    const chk = CHECKS[item.id];
+    let problem = null, passed = 0;
+    for (const inp0 of chk.tests) {
+      const inp = Array.isArray(inp0) ? inp0 : (inp0.inputs || []);
+      const ajout = Array.isArray(inp0) ? "" : (inp0.ajout || "");
+      const r = await runSilent(cleanCode(ta.value) + (ajout ? "\n" + ajout : ""), inp);
+      if (r.err && ajout && /NameError/.test(r.err)) { const nm = (r.err.match(/name '(\w+)'/) || [])[1]; if (nm) { problem = "Python ne connaît pas « " + nm + " ». Vérifie que ta fonction s'appelle exactement comme demandé, et qu'elle est bien définie avec def."; break; } }
+      if (r.err) {
+        if (/TROP_INPUT/.test(r.err)) problem = inp.length ? "Ton programme continue à poser des questions alors que la bonne réponse a été donnée (j'ai répondu : " + inp.join(", ") + "). Vérifie la condition de ta boucle." : "Cet exercice n'a pas besoin d'input().";
+        else if (/TROP_DE_LIGNES|TimeLimit|time limit/i.test(r.err)) problem = "Ton programme tourne sans s'arrêter (ou beaucoup trop longtemps). Vérifie ta boucle.";
+        else { const tip = frenchTip(r.err); const ln = (r.err.match(/on line (\d+)/) || [])[1]; problem = tip ? tip + (ln ? " (regarde la ligne " + ln + ")" : "") : "Ton programme a une erreur : « " + r.err + " ». Clique sur ▶ Lancer pour voir le détail."; }
+        break;
+      }
+      const msg = chk.judge(r.out, inp, r.used, ta.value);
+      if (msg) { problem = msg; break; }
+      passed++;
+    }
+    running = false;
+    document.querySelectorAll("button.run, button.check").forEach(b => b.disabled = false);
+    fb.textContent = "";
+    const title = document.createElement("div"); title.className = "fb-title";
+    const detail = document.createElement("div");
+    if (!problem) {
+      fb.className = "feedback ok";
+      title.textContent = "✅ Bravo, c'est juste !";
+      detail.textContent = chk.tests.length > 1 ? "J'ai testé ton programme avec " + chk.tests.length + " réponses différentes : tout est bon." : "Ton programme affiche exactement ce qu'il faut.";
+      markSolved(item.id, true);
+    } else {
+      fb.className = "feedback ko";
+      title.textContent = "❌ Pas encore… mais tu y es presque !";
+      detail.textContent = problem + (passed ? " (" + passed + " test" + (passed > 1 ? "s" : "") + " réussi" + (passed > 1 ? "s" : "") + " avant celui-ci.)" : "");
+      markSolved(item.id, false);
+    }
+    fb.append(title, detail);
+    lsSet(item.id + "-ok", problem ? "" : "1");
+    if (db) {
+      try { await db.doc("reponses/" + item.id).set({ exercice: item.id, code: ta.value, reussi: !problem, verification: problem || "OK", solutionVue: !!seen[item.id], misAJour: new Date().toISOString() }); lastSaved[item.id] = ta.value; statuses[item.id].textContent = "✓ Enregistré pour Claude"; statuses[item.id].className = "status saved"; } catch (e) {}
+    }
+  }
+
+  let running = false;
+  function makeRunner(ta, consoleEl, runBtn, onRun) {
+    runBtn.addEventListener("click", () => {
+      if (running) return;
+      if (typeof Sk === "undefined") {
+        consoleEl.innerHTML = '<span class="err">Le moteur Python ne s\'est pas chargé. Vérifie ta connexion internet et recharge la page.</span>';
+        return;
+      }
+      running = true;
+      document.querySelectorAll("button.run, button.check").forEach(b => b.disabled = true);
+      consoleEl.textContent = "";
+      let lignesAffichees = 0;
+      const outNode = () => { const s = document.createElement("span"); consoleEl.appendChild(s); return s; };
+      Sk.configure({
+        __future__: Sk.python3,
+        output: (t) => { if (++lignesAffichees > 400) throw new Error("TROP_DE_LIGNES"); outNode().textContent = t; },
+        yieldLimit: 100,
+        read: (f) => {
+          if (Sk.builtinFiles === undefined || Sk.builtinFiles.files[f] === undefined) throw "Fichier introuvable : " + f;
+          return Sk.builtinFiles.files[f];
+        },
+        inputfunTakesPrompt: true,
+        inputfun: (promptText) => new Promise((resolve) => {
+          const wrap = document.createElement("span"); wrap.className = "in-line";
+          const p = document.createElement("span"); p.textContent = promptText || "";
+          const inp = document.createElement("input"); inp.className = "stdin"; inp.type = "text";
+          inp.setAttribute("aria-label", "Réponse à input()"); inp.placeholder = "tape puis Entrée";
+          wrap.append(p, inp); consoleEl.appendChild(wrap);
+          inp.focus();
+          inp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              const v = inp.value;
+              const typed = document.createElement("span"); typed.className = "typed"; typed.textContent = v;
+              wrap.replaceWith(p, typed, document.createTextNode("\n"));
+              resolve(v);
+            }
+          });
+        }),
+        execLimit: 5000,
+      });
+      onRun && onRun();
+      Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, (ta.value = cleanCode(ta.value)), true))
+        .then(() => {
+          if (!consoleEl.textContent) consoleEl.innerHTML = '<span class="placeholder">(Ton programme n\'a rien affiché.)</span>';
+          const d = document.createElement("span"); d.className = "done"; d.textContent = (consoleEl.textContent.endsWith("\n") ? "" : "\n") + "— fin du programme —"; consoleEl.appendChild(d);
+        })
+        .catch((err) => {
+          let msg = err && err.toString ? err.toString() : String(err);
+          if (/TROP_DE_LIGNES|TimeLimit|time limit/i.test(msg)) {
+            const e = document.createElement("span"); e.className = "tip";
+            e.textContent = "⏹️ J'ai arrêté ton programme : il tournait sans s'arrêter. C'est sûrement une boucle infinie 🔁 Est-ce que la variable de ta condition change bien à chaque tour ?";
+            consoleEl.appendChild(e); return;
+          }
+          const lineMatch = msg.match(/on line (\d+)/);
+          const e = document.createElement("span"); e.className = "err";
+          e.textContent = (consoleEl.textContent ? "\n" : "") + "Erreur : " + msg;
+          consoleEl.appendChild(e);
+          const capKw = ta.value.match(/^\s*(For|If|Elif|Else|While|Print|Range|Input)\b/m);
+          const tip = capKw ? "Ton clavier a mis une majuscule à « " + capKw[1] + " ». En Python, il faut l'écrire en minuscules : « " + capKw[1].toLowerCase() + " »." : frenchTip(msg);
+          if (tip) { const t = document.createElement("span"); t.className = "tip"; t.textContent = "💡 " + tip + (lineMatch ? " (regarde la ligne " + lineMatch[1] + ")" : ""); consoleEl.appendChild(t); }
+        })
+        .finally(() => {
+          running = false;
+          document.querySelectorAll("button.run, button.check").forEach(b => b.disabled = false);
+        });
+    });
+  }
+
+  function buildLab(item, isExercise) {
+    const lab = document.createElement("div");
+    lab.className = "lab" + (item.defi ? " defi" : "");
+    const head = document.createElement("div"); head.className = "lab-head";
+    head.innerHTML = '<div class="title-row"><h3></h3>' + (item.stars ? '<span class="stars"></span>' : "") + "</div>";
+    head.querySelector("h3").textContent = item.title;
+    if (isExercise) { lab.id = "lab-" + item.id; const bd = document.createElement("span"); bd.className = "badge-ok"; bd.textContent = "✅ Réussi"; bd.hidden = true; head.querySelector(".title-row").appendChild(bd); }
+    if (item.stars) head.querySelector(".stars").textContent = item.stars;
+    if (isExercise) {
+      const body = document.createElement("div"); body.innerHTML = item.text; head.appendChild(body);
+      const ex = document.createElement("pre"); ex.className = "expected"; ex.textContent = item.expected; head.appendChild(ex);
+      const hs = document.createElement("div"); hs.className = "hints";
+      const hb = document.createElement("button"); hb.type = "button";
+      let shown = 0;
+      const label = () => { hb.textContent = "💡 Indice " + (shown + 1) + " sur " + item.hints.length; };
+      label();
+      hb.addEventListener("click", () => {
+        const p = document.createElement("p"); p.className = "hint-item";
+        const b = document.createElement("b"); b.textContent = "Indice " + (shown + 1) + " : ";
+        p.append(b, document.createTextNode(item.hints[shown]));
+        hs.insertBefore(p, hb); shown++;
+        if (shown >= item.hints.length) hb.hidden = true; else label();
+      });
+      hs.appendChild(hb); head.appendChild(hs);
+    }
+    lab.appendChild(head);
+
+    const box = document.createElement("div"); box.className = "editor-box";
+    const ta = document.createElement("textarea"); ta.className = "editor"; ta.id = "code-" + item.id;
+    ta.spellcheck = false; ta.setAttribute("autocapitalize", "off"); ta.setAttribute("autocomplete", "off"); ta.setAttribute("autocorrect", "off");
+    ta.setAttribute("aria-label", "Code de " + item.title);
+    if (isExercise) {
+      ta.placeholder = "# Écris ton code ici";
+      ta.value = lsGet(item.id) || item.start || "";
+      if (item.start) ta.style.minHeight = (item.start.split("\n").length * 1.6 + 2) + "em";
+    } else {
+      ta.value = item.code;
+      ta.style.minHeight = (item.code.split("\n").length * 1.6 + 2) + "em";
+    }
+    box.appendChild(ta); lab.appendChild(box);
+    const sym = document.createElement("div"); sym.className = "symbols";
+    const sl = document.createElement("span"); sl.className = "mini"; sl.textContent = "Symboles :"; sym.appendChild(sl);
+    [">", "<", ">=", "<=", "==", "!=", "=", ":", "(", ")", '"', "*", "%", "//", "+=", "-="].forEach(t => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+      b.setAttribute("aria-label", "Insérer " + t);
+      b.addEventListener("mousedown", e => e.preventDefault());
+      b.addEventListener("click", () => {
+        ta.focus();
+        ta.setRangeText(t, ta.selectionStart, ta.selectionEnd, "end");
+        ta.dispatchEvent(new Event("input"));
+      });
+      sym.appendChild(b);
+    });
+    lab.appendChild(sym);
+    setupEditor(ta);
+
+    const bar = document.createElement("div"); bar.className = "bar";
+    const run = document.createElement("button"); run.className = "run"; run.textContent = "▶ Lancer";
+    bar.appendChild(run);
+    let checkBtn = null;
+    if (isExercise) { checkBtn = document.createElement("button"); checkBtn.className = "check"; checkBtn.textContent = "✔ Vérifier ma réponse"; bar.appendChild(checkBtn); }
+    if (isExercise && item.start) {
+      const r0 = document.createElement("button"); r0.textContent = "Recommencer";
+      r0.addEventListener("click", () => { ta.value = item.start; ta.dispatchEvent(new Event("input")); });
+      bar.appendChild(r0);
+    }
+    if (!isExercise) {
+      const reset = document.createElement("button"); reset.textContent = "Remettre l'exemple";
+      reset.addEventListener("click", () => { ta.value = item.code; });
+      bar.appendChild(reset);
+    }
+    const st = document.createElement("span"); st.className = "status"; bar.appendChild(st);
+    lab.appendChild(bar);
+
+    const cons = document.createElement("div"); cons.className = "console"; cons.setAttribute("aria-live", "polite");
+    cons.innerHTML = '<span class="placeholder">Le résultat de ton programme s\'affichera ici.</span>';
+    lab.appendChild(cons);
+
+    if (isExercise) {
+      editors[item.id] = ta; statuses[item.id] = st;
+      let t = null;
+      ta.addEventListener("input", () => {
+        lsSet(item.id, ta.value);
+        st.textContent = "Modifié"; st.className = "status";
+        clearTimeout(t); t = setTimeout(() => saveRemote(item.id), 2500);
+      });
+      makeRunner(ta, cons, run, () => saveRemote(item.id));
+      const fb = document.createElement("div"); fb.className = "feedback"; fb.hidden = true; fb.setAttribute("aria-live", "polite");
+      lab.insertBefore(fb, cons);
+      lab.appendChild(buildAnswer(item));
+      checkBtn.addEventListener("click", () => checkExercise(item, ta, fb));
+      if (lsGet(item.id + "-ok") === "1") setTimeout(() => markSolved(item.id, true), 0);
+    } else {
+      makeRunner(ta, cons, run);
+    }
+    return lab;
+  }
+
+  const exWrap = document.getElementById("examples");
+  EXAMPLES.forEach(e => exWrap.appendChild(buildLab(e, false)));
+  exWrap.style.display = "flex"; exWrap.style.flexDirection = "column"; exWrap.style.gap = "16px";
+  const exoWrap = document.getElementById("exercises");
+  const NIVEAUX = {"1": ["Niveau 1 · Complète les trous", "Le code est presque écrit : remplace chaque ___ par ce qui manque."], "2": ["Niveau 2 · Trouve l'erreur", "Le code est écrit, mais il a un bug. Lance-le, observe, et corrige-le."], "3": ["Niveau 3 · Code guidé", "Les étapes sont écrites en commentaires (#). Écris le code sous chaque étape."], "4": ["Niveau 4 · Tout seul", "À toi de tout écrire ! Les indices sont toujours là si tu bloques."]};
+  let nivCourant = null;
+  EXERCISES.forEach(e => {
+    if (e.niveau !== nivCourant) {
+      nivCourant = e.niveau;
+      const h = document.createElement("div"); h.className = "niveau";
+      const t = document.createElement("h3"); t.textContent = NIVEAUX[e.niveau][0];
+      const p = document.createElement("p"); p.className = "mini"; p.textContent = NIVEAUX[e.niveau][1];
+      h.append(t, p); exoWrap.appendChild(h);
+    }
+    exoWrap.appendChild(buildLab(e, true));
+  });
+  exoWrap.style.display = "flex"; exoWrap.style.flexDirection = "column"; exoWrap.style.gap = "20px";
+
+  // ---------- Copier ----------
+  function allCode() {
+    return EXERCISES.map(e => "# ===== " + e.title + (solved[e.id] ? " (✅ vérifié)" : "") + (seen[e.id] ? " (📖 réponse vue)" : "") + " =====\n" + (editors[e.id].value || "# (pas encore fait)")).join("\n\n");
+  }
+  document.getElementById("copy-all").addEventListener("click", () => {
+    const txt = allCode(); const msg = document.getElementById("copy-msg");
+    const fb = document.getElementById("copy-fallback");
+    const showFallback = () => { fb.hidden = false; fb.value = txt; fb.focus(); fb.select(); msg.textContent = "Sélectionne le texte ci-dessous et copie-le."; };
+    try {
+      navigator.clipboard.writeText(txt).then(() => { msg.textContent = "Copié ✓ Colle-le dans la conversation."; }, showFallback);
+    } catch (e) { showFallback(); }
+  });
+
+  // ---------- Connexion db ----------
+  let dbTimer = setTimeout(() => { if (!db) saveInfo.textContent = "Ton code est gardé sur cet appareil. Si Claude ne le voit pas, utilise « Copier tout mon code » et colle-le dans la conversation."; }, 10000);
+  (async () => {
+    try {
+      const c = window.claude && window.claude.use ? await window.claude.use("db") : null;
+      clearTimeout(dbTimer);
+      if (!c) { saveInfo.textContent = "Ton code est gardé sur cet appareil. Pour que Claude le voie, utilise « Copier tout mon code » et colle-le dans la conversation."; return; }
+      db = c;
+      saveInfo.textContent = "✓ Sauvegarde active : Claude pourra lire tes réponses.";
+      // Récupère les réponses déjà enregistrées (autre appareil, Mac ↔ iPad)
+      for (const e of EXERCISES) {
+        try {
+          const snap = await db.doc("reponses/" + e.id).get();
+          if (snap.exists) {
+            const code = snap.data().code || "";
+            lastSaved[e.id] = code;
+            if (code && (!editors[e.id].value || editors[e.id].value === (e.start || ""))) { editors[e.id].value = code; lsSet(e.id, code); }
+            if (snap.data().reussi === true && editors[e.id].value === code) markSolved(e.id, true);
+            if (editors[e.id].value === code && code) { statuses[e.id].textContent = "✓ Enregistré pour Claude"; statuses[e.id].className = "status saved"; }
+          }
+        } catch (err) {}
+      }
+    } catch (err) {
+      clearTimeout(dbTimer);
+      saveInfo.textContent = "Ton code est gardé sur cet appareil. Pour que Claude le voie, utilise « Copier tout mon code ».";
+    }
+  })();
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  const ETAPES = [{"type": "choix", "titre": "Définir n'est pas exécuter", "intro": "<p>Une fonction se crée avec <code>def</code>. Regarde bien ce programme :</p>", "code": "def aboyer():\n    print(\"Wouf !\")", "question": "Qu'affiche ce programme ?", "choix": ["« Wouf ! »", "Rien du tout", "Une erreur"], "bonne": 1, "erreurs": {"0": "Piège ! On a seulement DÉFINI la fonction (appris le tour). Personne ne l'a encore appelée…", "2": "Il n'y a pas d'erreur : le code est bien écrit. Mais est-ce que quelqu'un demande à Mapug d'aboyer ?"}, "bravo": "Exact ! <code>def</code> <b>apprend</b> le tour à Mapug, mais ne le lui fait pas faire. Pour ça, il faut <b>appeler</b> la fonction."}, {"type": "saisie", "titre": "Appeler la fonction", "intro": "<p>On veut que Mapug aboie <b>vraiment</b>.</p>", "code": "def aboyer():\n    print(\"Wouf !\")\n\n___", "question": "Qu'écris-tu à la place du trou pour appeler la fonction ?", "bonnes": ["aboyer()"], "placeholder": "un appel de fonction", "erreurs": [["^aboyer$", "Presque ! Sans les parenthèses, Python regarde la fonction sans l'exécuter. Il manque quelque chose à la fin."], ["^defaboyer", "Pas besoin de def pour appeler : def sert seulement à créer la fonction."], ["^print", "On ne veut pas afficher la fonction, on veut l'appeler par son nom."]], "aide": "Pour appeler une fonction, on écrit son nom suivi de parenthèses, comme pour print() ou input().", "bravo": "Bravo ! <code>aboyer()</code> : le nom de la fonction + des parenthèses. Mapug aboie 🐶"}, {"type": "choix", "titre": "Le paramètre", "intro": "<p>Un <b>paramètre</b> donne une information à la fonction.</p>", "code": "def lever_patte(numero):\n    print(\"Je lève la patte\", numero)\n\nlever_patte(3)", "question": "Qu'affiche ce programme ?", "choix": ["Je lève la patte numero", "Je lève la patte 3", "Je lève la patte 1"], "bonne": 1, "erreurs": {"0": "numero est une variable, pas du texte : print affiche sa valeur. Que vaut numero quand on appelle lever_patte(3) ?", "2": "On a appelé lever_patte avec 3 entre les parenthèses. Où va ce 3 ?"}, "bravo": "Oui ! Quand on appelle <code>lever_patte(3)</code>, le paramètre <code>numero</code> <b>reçoit</b> la valeur 3."}, {"type": "saisie", "titre": "Choisir la patte", "intro": "<p>Toujours la même fonction <code>lever_patte(numero)</code>.</p>", "code": "def lever_patte(numero):\n    print(\"Je lève la patte\", numero)\n\n___", "question": "Écris l'appel qui fait lever la patte 2.", "bonnes": ["lever_patte(2)"], "placeholder": "un appel de fonction", "erreurs": [["^lever_patte\\(numero", "numero, c'est le nom du paramètre. À l'appel, on donne la VALEUR : quel numéro de patte veut-on ?"], ["^lever_patte\\(\\)$", "Il faut donner le numéro de la patte entre les parenthèses."], ["^lever_patte$", "Il manque les parenthèses et le numéro de la patte."]], "aide": "On écrit le nom de la fonction, puis la valeur du paramètre entre parenthèses.", "bravo": "Parfait ! <code>lever_patte(2)</code> : une seule fonction pour les 4 pattes, il suffit de changer le nombre."}, {"type": "choix", "titre": "return", "intro": "<p><code>return</code> <b>renvoie</b> un résultat au programme.</p>", "code": "def doubler(x):\n    return x * 2\n\ny = doubler(45)", "question": "Que vaut y à la fin ?", "choix": ["45", "90", "Rien, la fonction n'affiche rien"], "bonne": 1, "erreurs": {"0": "La fonction renvoie x * 2, avec x qui vaut 45…", "2": "C'est vrai, rien ne s'affiche ! Mais return renvoie quand même une valeur, qui est rangée dans y."}, "bravo": "Oui ! <code>doubler(45)</code> <b>renvoie</b> 90, qui est rangé dans <code>y</code>. Rien ne s'affiche, mais le programme peut utiliser le résultat."}, {"type": "choix", "titre": "print ou return ?", "intro": "<p>Attention, cette fois la fonction utilise <code>print</code> !</p>", "code": "def doubler(x):\n    print(x * 2)\n\ny = doubler(45)", "question": "Que vaut y à la fin ?", "choix": ["90", "None (rien)", "45"], "bonne": 1, "erreurs": {"0": "90 s'AFFICHE à l'écran, c'est vrai. Mais la fonction n'a pas de return : que renvoie-t-elle ?", "2": "La fonction ne renvoie pas x. En fait, elle n'a pas de return du tout…"}, "bravo": "Exactement ! 90 s'affiche, mais la fonction ne <b>renvoie</b> rien, donc <code>y</code> vaut <code>None</code>. C'est l'erreur n°1 avec les fonctions !"}, {"type": "saisie", "titre": "Écrire le return", "intro": "<p>Les moteurs de Mapug comptent en positions : 4096 positions = 360°.</p>", "code": "def position_vers_angle(position):\n    ___ position * 360 / 4096", "question": "Quel mot faut-il mettre dans le trou pour que la fonction renvoie l'angle ?", "bonnes": ["return"], "placeholder": "un mot-clé", "erreurs": [["^print$", "print afficherait l'angle, mais ne le renverrait pas au programme. On veut pouvoir réutiliser le résultat !"], ["^def$", "def sert à créer la fonction, c'est déjà fait à la première ligne."]], "aide": "C'est le mot-clé qui renvoie une valeur. Il commence par r.", "bravo": "Bravo ! <code>return</code> renvoie l'angle, qu'on pourra afficher, comparer ou envoyer à un moteur."}, {"type": "choix", "titre": "Des fonctions qui s'appellent", "intro": "<p>Dernière étape ! Une fonction peut en appeler une autre. C'est comme ça qu'on construit un robot : avec de petites briques.</p>", "code": "def lever_patte(numero):\n    print(\"Je lève la patte\", numero)\n\ndef marcher():\n    for patte in range(1, 5):\n        lever_patte(patte)\n\nmarcher()", "question": "Combien de lignes affiche ce programme ?", "choix": ["1 ligne", "4 lignes", "5 lignes"], "bonne": 1, "erreurs": {"0": "marcher() appelle lever_patte dans une boucle for. Combien de tours fait range(1, 5) ?", "2": "range(1, 5) donne 1, 2, 3, 4 : la fin (5) n'est pas incluse."}, "bravo": "Oui ! <code>marcher()</code> appelle <code>lever_patte</code> pour les pattes 1, 2, 3 et 4 : 4 lignes. Tu viens de voir comment on construit un robot : <b>de petites fonctions, assemblées dans de plus grandes</b> 🐶"}];
+  const box = document.getElementById("tuto");
+  if (!box) return;
+  const CLE = "lecon3-tuto";
+  let i = 0;
+  try { i = Math.min(parseInt(localStorage.getItem(CLE) || "0", 10) || 0, ETAPES.length); } catch (e) {}
+  const norm = (t) => String(t).replace(/[\u201C\u201D\u00AB\u00BB]/g, '"').replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, "").toLowerCase();
+  const memo = (n) => { try { localStorage.setItem(CLE, String(n)); } catch (e) {} };
+  function codeAvecTrous(code) {
+    const pre = document.createElement("pre"); pre.className = "code";
+    code.split("___").forEach((morceau, k) => {
+      if (k) { const t = document.createElement("span"); t.className = "trou"; t.textContent = " ? "; pre.appendChild(t); }
+      pre.appendChild(document.createTextNode(morceau));
+    });
+    return pre;
+  }
+  function afficher() {
+    box.textContent = "";
+    const top = document.createElement("div"); top.className = "tuto-top";
+    const lab = document.createElement("span"); lab.className = "tuto-step";
+    const bar = document.createElement("div"); bar.className = "tuto-bar"; bar.style.flex = "1 1 160px";
+    const fill = document.createElement("i"); bar.appendChild(fill);
+    top.append(lab, bar); box.appendChild(top);
+    fill.style.width = (100 * i / ETAPES.length) + "%";
+    if (i >= ETAPES.length) {
+      lab.textContent = "Terminé 🎉";
+      const b = document.createElement("div"); b.className = "tuto-bulle";
+      b.innerHTML = "<div class='av'>🤖</div><div class='txt'><p><b>Bravo, on a tout fait ensemble !</b> Tu connais les 3 ingrédients d'une boucle while : le départ, la condition et la ligne qui change la variable.</p><p>Maintenant, <b>à toi de jouer tout seul</b> dans les exercices juste en dessous. Les indices 💡 sont toujours là si tu bloques.</p></div>";
+      const nav = document.createElement("div"); nav.className = "tuto-nav";
+      const go = document.createElement("a"); go.href = "#exos"; go.textContent = "Aller aux exercices ↓"; go.style.fontWeight = "700";
+      const re = document.createElement("button"); re.type = "button"; re.textContent = "Tout refaire depuis le début";
+      re.addEventListener("click", () => { i = 0; memo(0); afficher(); });
+      nav.append(go, re); box.append(b, nav);
+      return;
+    }
+    const e = ETAPES[i];
+    lab.textContent = "Étape " + (i + 1) + " sur " + ETAPES.length + " · " + e.titre;
+    const bulle = document.createElement("div"); bulle.className = "tuto-bulle";
+    const av = document.createElement("div"); av.className = "av"; av.textContent = "🤖";
+    const txt = document.createElement("div"); txt.className = "txt";
+    const intro = document.createElement("div"); intro.innerHTML = e.intro; txt.appendChild(intro);
+    txt.appendChild(codeAvecTrous(e.code));
+    const q = document.createElement("p"); const qb = document.createElement("b"); qb.textContent = "👉 " + e.question; q.appendChild(qb); txt.appendChild(q);
+    bulle.append(av, txt); box.appendChild(bulle);
+    const retour = document.createElement("div"); retour.hidden = true;
+    const nav = document.createElement("div"); nav.className = "tuto-nav";
+    const suivant = document.createElement("button"); suivant.type = "button"; suivant.className = "run"; suivant.textContent = i === ETAPES.length - 1 ? "Terminer 🎉" : "Étape suivante →"; suivant.hidden = true;
+    suivant.addEventListener("click", () => { i++; memo(i); afficher(); box.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    let essais = 0;
+    const montrer = (ok, html) => {
+      retour.hidden = false; retour.className = "tuto-retour " + (ok ? "ok" : "ko"); retour.innerHTML = "";
+      const t = document.createElement("div"); t.className = "fb-title"; t.textContent = ok ? "✅ Bravo, c'est juste !" : "❌ Pas tout à fait… essaie encore !";
+      const d = document.createElement("div"); d.innerHTML = html;
+      retour.append(t, d);
+      if (ok) suivant.hidden = false;
+    };
+    if (e.type === "choix") {
+      const zone = document.createElement("div"); zone.className = "tuto-choix";
+      e.choix.forEach((c, k) => {
+        const b = document.createElement("button"); b.type = "button"; b.textContent = String.fromCharCode(97 + k) + ") " + c;
+        b.addEventListener("click", () => {
+          [...zone.children].forEach(x => x.classList.remove("choisi")); b.classList.add("choisi");
+          if (k === e.bonne) { montrer(true, e.bravo); [...zone.children].forEach(x => x.disabled = true); }
+          else montrer(false, (e.erreurs && e.erreurs[String(k)]) || "Relis bien le code, ligne par ligne.");
+        });
+        zone.appendChild(b);
+      });
+      box.appendChild(zone);
+    } else {
+      const zone = document.createElement("form"); zone.className = "tuto-saisie";
+      const inp = document.createElement("input"); inp.type = "text"; inp.id = "tuto-in-" + i; inp.placeholder = e.placeholder || "ta réponse";
+      ["autocapitalize", "autocomplete", "autocorrect", "spellcheck"].forEach(a => inp.setAttribute(a, "off"));
+      inp.setAttribute("aria-label", e.question);
+      const ok = document.createElement("button"); ok.type = "submit"; ok.className = "check"; ok.textContent = "✔ Vérifier";
+      zone.append(inp, ok);
+      zone.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        const r = norm(inp.value);
+        if (!r) { montrer(false, "Écris ta réponse dans la case 🙂"); return; }
+        if (e.bonnes.some(b => norm(b) === r)) { montrer(true, e.bravo); inp.disabled = true; ok.disabled = true; return; }
+        essais++;
+        const spec = (e.erreurs || []).find(([motif]) => new RegExp(motif).test(r));
+        let msg = spec ? spec[1] : "Ce n'est pas encore ça.";
+        if (essais >= 2 && e.aide) msg += "<br>💡 <b>Coup de pouce :</b> " + e.aide;
+        if (essais >= 4) msg += "<br>🙂 La réponse était : <code>" + e.bonnes[0].replace(/</g, "&lt;") + "</code>. Écris-la pour continuer !";
+        montrer(false, msg);
+      });
+      box.appendChild(zone);
+    }
+    box.append(retour, nav);
+    nav.appendChild(suivant);
+    if (i > 0) {
+      const prec = document.createElement("button"); prec.type = "button"; prec.textContent = "← Étape précédente";
+      prec.addEventListener("click", () => { i--; memo(i); afficher(); });
+      nav.appendChild(prec);
+    }
+  }
+  afficher();
+})();
+</script>
+</body>
+</html>

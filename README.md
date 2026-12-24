@@ -16,10 +16,11 @@ Entrer à **Polytechnique (l'X)** et/ou au **MIT**.
 
 ### Étape 1 — Python solide
 - [x] ✅ Leçon 1 (6/9, à revoir : la somme, la table, la pyramide) : la boucle `for` → [`lecons/01_boucle_for`](lecons/01_boucle_for) · [version interactive 🚀](https://claude.ai/artifact/9CxCHdoyqGXirhHzAaXYgP)
-- [ ] ⏳ Leçon 2 (on y est !) : la boucle `while` → [`lecons/02_boucle_while`](lecons/02_boucle_while) · [version interactive 🚀](https://claude.ai/artifact/PgrerysZrprz6hQE295uaT)
+- [x] ✅ Leçon 2 (6/9, à revoir : le réservoir, le nombre secret, Syracuse) : la boucle `while` → [`lecons/02_boucle_while`](lecons/02_boucle_while) · [version interactive 🚀](https://claude.ai/artifact/PgrerysZrprz6hQE295uaT)
 - [ ] 📓 Carnet hors ligne (Jupyter) : while + listes + chaînes → [`lecons/carnet_hors_ligne_blocs_1-2-3.ipynb`](lecons/carnet_hors_ligne_blocs_1-2-3.ipynb)
 - [ ] 📓 Carnet hors ligne n°2 (Jupyter) : fonctions + dictionnaires + 🎮 créer un jeu → [`lecons/carnet_hors_ligne_blocs_4-5-6.ipynb`](lecons/carnet_hors_ligne_blocs_4-5-6.ipynb)
-- [ ] Leçon 3 : les listes
+- [ ] ⏳ Leçon 3 (en cours) : les fonctions → [`lecons/03_fonctions`](lecons/03_fonctions) · [version interactive 🐶](https://claude.ai/artifact/EGyBUgtKxq9Ny9hoaVSMoC)
+- [ ] Leçon 4 : les listes
 - [ ] Leçon 4 : les chaînes de caractères
 - [ ] Leçon 5 : les fonctions
 - [ ] Leçon 6 : les dictionnaires
