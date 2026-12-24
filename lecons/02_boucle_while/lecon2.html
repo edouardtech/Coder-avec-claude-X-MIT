@@ -1,4 +1,5 @@
 <title>Leçon 2 · La boucle while</title>
+<meta name="claude:search" content="Cours interactif de Python sur la boucle while, pour débutants. On lit le cours, on suit une boucle au ralenti, on répond à des questions guidées, puis on écrit du code dans des éditeurs qui le lancent et le vérifient. Exercices par niveaux avec indices et solutions expliquées.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -45,6 +46,7 @@
   --code-bg: #0a1020; color-scheme: dark;
 }
 * { box-sizing: border-box; }
+button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 body {
   background: var(--bg); color: var(--ink);
   font-family: var(--font-body); font-size: 17px; line-height: 1.6;
@@ -746,14 +748,15 @@ Décollage !</pre>
     let out = "";
     Sk.configure({
       __future__: Sk.python3,
-      output: (t) => { out += t; },
+      output: (t) => { out += t; if (out.length > 50000) throw new Error("TROP_DE_LIGNES"); },
+      yieldLimit: 100,
       read: (f) => {
         if (Sk.builtinFiles === undefined || Sk.builtinFiles.files[f] === undefined) throw "Fichier introuvable : " + f;
         return Sk.builtinFiles.files[f];
       },
       inputfunTakesPrompt: true,
       inputfun: () => queue.length ? Promise.resolve(queue.shift()) : Promise.reject(new Error("TROP_INPUT")),
-      execLimit: 4000,
+      execLimit: 3000,
     });
     return Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code, true))
       .then(() => ({ out, used: total - queue.length }), (err) => ({ out, used: total - queue.length, err: err && err.toString ? err.toString() : String(err) }));
@@ -838,7 +841,7 @@ Décollage !</pre>
       const r = await runSilent(ta.value, inp);
       if (r.err) {
         if (/TROP_INPUT/.test(r.err)) problem = inp.length ? "Ton programme continue à poser des questions alors que la bonne réponse a été donnée (j'ai répondu : " + inp.join(", ") + "). Vérifie la condition de ta boucle." : "Cet exercice n'a pas besoin d'input().";
-        else if (/TimeLimit|time limit/i.test(r.err)) problem = "Ton programme tourne sans s'arrêter (ou beaucoup trop longtemps). Vérifie ta boucle.";
+        else if (/TROP_DE_LIGNES|TimeLimit|time limit/i.test(r.err)) problem = "Ton programme tourne sans s'arrêter (ou beaucoup trop longtemps). Vérifie ta boucle.";
         else problem = "Ton programme a une erreur : « " + r.err + " ». Clique sur ▶ Lancer pour voir l'explication.";
         break;
       }
@@ -880,10 +883,12 @@ Décollage !</pre>
       running = true;
       document.querySelectorAll("button.run, button.check").forEach(b => b.disabled = true);
       consoleEl.textContent = "";
+      let lignesAffichees = 0;
       const outNode = () => { const s = document.createElement("span"); consoleEl.appendChild(s); return s; };
       Sk.configure({
         __future__: Sk.python3,
-        output: (t) => { outNode().textContent = t; },
+        output: (t) => { if (++lignesAffichees > 400) throw new Error("TROP_DE_LIGNES"); outNode().textContent = t; },
+        yieldLimit: 100,
         read: (f) => {
           if (Sk.builtinFiles === undefined || Sk.builtinFiles.files[f] === undefined) throw "Fichier introuvable : " + f;
           return Sk.builtinFiles.files[f];
@@ -906,7 +911,7 @@ Décollage !</pre>
             }
           });
         }),
-        execLimit: 8000,
+        execLimit: 5000,
       });
       onRun && onRun();
       Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, (ta.value = cleanCode(ta.value)), true))
@@ -916,6 +921,11 @@ Décollage !</pre>
         })
         .catch((err) => {
           let msg = err && err.toString ? err.toString() : String(err);
+          if (/TROP_DE_LIGNES|TimeLimit|time limit/i.test(msg)) {
+            const e = document.createElement("span"); e.className = "tip";
+            e.textContent = "⏹️ J'ai arrêté ton programme : il tournait sans s'arrêter. C'est sûrement une boucle infinie 🔁 Est-ce que la variable de ta condition change bien à chaque tour ?";
+            consoleEl.appendChild(e); return;
+          }
           const lineMatch = msg.match(/on line (\d+)/);
           const e = document.createElement("span"); e.className = "err";
           e.textContent = (consoleEl.textContent ? "\n" : "") + "Erreur : " + msg;
@@ -1117,7 +1127,7 @@ Décollage !</pre>
           if (snap.exists) {
             const code = snap.data().code || "";
             lastSaved[e.id] = code;
-            if (!editors[e.id].value && code) { editors[e.id].value = code; lsSet(e.id, code); }
+            if (code && (!editors[e.id].value || editors[e.id].value === (e.start || ""))) { editors[e.id].value = code; lsSet(e.id, code); }
             if (snap.data().reussi === true && editors[e.id].value === code) markSolved(e.id, true);
             if (editors[e.id].value === code && code) { statuses[e.id].textContent = "✓ Enregistré pour Claude"; statuses[e.id].className = "status saved"; }
           }
