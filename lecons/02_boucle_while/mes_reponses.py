@@ -44,3 +44,30 @@ print("Il reste", carburant, "litres")
 # 👉 elif a besoin d'une condition (ici, else suffit). Guillemet non fermé après « plus petit ».
 
 # ===== 5. Syracuse 🔥 — pas encore fait =====
+
+
+# ==========================================================
+#  Leçon 2 (version par niveaux) — essai + corrections
+# ==========================================================
+# 1 ✅ (while nombre != 6 marche, mais <= 5 est plus sûr)
+# 2 ✅ — 3 ✅ — 4 ✅ — 5 ✅ (solution originale : départ à -1)
+# 7 ✅ la somme avec l'accumulateur, réussie !
+
+# ===== 6. Le réservoir — ❌ presque =====
+# while carburant >= 7 :
+#     print(carburant)        👉 ce print en trop affiche le carburant à chaque tour
+#     carburant = carburant -7
+#     temps = temps + 1
+
+# ===== 8. Le nombre secret — ❌ =====
+# while nombre < secret :     👉 nombre ne change jamais dans la boucle → boucle infinie
+#     print("Trop petit !")
+# while nombre > secret :     👉 une seule boucle suffit : tant que nombre != secret
+#     print("Trop grand")
+#         else: ...           👉 if / else doivent être DANS la boucle, alignés
+
+# ===== 9. Syracuse — ❌ =====
+#     if n % 2 == 0 :
+#     n = n//2                👉 cette ligne doit être décalée sous le if
+#         else :              👉 else doit être aligné avec le if
+#             n = n*3         👉 il manque « + 1 », et il faut afficher chaque n
