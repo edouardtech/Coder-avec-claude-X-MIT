@@ -20,6 +20,7 @@ Entrer à **Polytechnique (l'X)** et/ou au **MIT**.
 - [ ] 📓 Carnet hors ligne (Jupyter) : while + listes + chaînes → [`lecons/carnet_hors_ligne_blocs_1-2-3.ipynb`](lecons/carnet_hors_ligne_blocs_1-2-3.ipynb)
 - [ ] 📓 Carnet hors ligne n°2 (Jupyter) : fonctions + dictionnaires + 🎮 créer un jeu → [`lecons/carnet_hors_ligne_blocs_4-5-6.ipynb`](lecons/carnet_hors_ligne_blocs_4-5-6.ipynb)
 - [ ] ⏳ Leçon 3 (en cours) : les fonctions → [`lecons/03_fonctions`](lecons/03_fonctions) · [version interactive 🐶](https://claude.ai/artifact/EGyBUgtKxq9Ny9hoaVSMoC)
+- [ ] ✈️ Carnets hors ligne du voyage au Kenya → [`lecons/carnets_kenya`](lecons/carnets_kenya) : aller (fonctions, listes, dictionnaires, math, time) et retour (classes)
 - [ ] Leçon 4 : les listes
 - [ ] Leçon 4 : les chaînes de caractères
 - [ ] Leçon 5 : les fonctions
