@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python de voyage</title>
+<meta name="description" content="Cours de Python hors ligne : fonctions, listes, dictionnaires, math, time et classes, avec exercices corrigés.">
+<meta name="theme-color" content="#4a2e1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Python ✈️">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4ece2, #1c130d);
+  --paper: light-dark(#fffaf4, #2a1d14);
+  --ink: light-dark(#2e1d12, #f1e4d4);
+  --muted: light-dark(#7a6150, #c2ab95);
+  --line: light-dark(#e2d2bf, #4a3527);
+  --brun: light-dark(#6b4226, #d29a6a);
+  --brun-fonce: #4a2e1f;
+  --brun-doux: light-dark(#efdfcc, #3b2a1e);
+  --ok: light-dark(#2f7a3a, #7ccf86);
+  --ok-doux: light-dark(#dcefd9, #1f3a22);
+  --ko: light-dark(#a8482a, #f0946f);
+  --ko-doux: light-dark(#f8e1d6, #43241a);
+  --code-bg: #1e1510;
+  --code-ink: #f3e7d8;
+  --code-num: #f2c46d;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 120px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); overflow-x: clip;
+  padding-bottom: max(40px, env(safe-area-inset-bottom)); }
+button { font: inherit; font-weight: 600; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  padding: 10px 16px; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--brun); outline-offset: 2px; }
+button.plein { background: var(--brun); border-color: var(--brun); color: #fff; }
+button.vert { background: var(--ok); border-color: var(--ok); color: #fff; }
+button:disabled { opacity: .55; }
+code { font-family: var(--mono); font-size: .9em; background: var(--brun-doux); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+pre { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; background: var(--paper); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: .8rem; color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+
+/* En-tête */
+header.top { background: var(--brun-fonce); color: #fbefe1; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); position: sticky; top: 0; z-index: 10; }
+.top-in { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.top h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.1; }
+.top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.etat { font-size: .82rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.12); }
+.etat.pret { background: #2f7a3a; color: #fff; }
+.onglets { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
+.onglets a { flex: none; color: #fbefe1; text-decoration: none; padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: .95rem; background: rgba(255,255,255,.08); white-space: nowrap; }
+.onglets a.actif { background: #fbefe1; color: var(--brun-fonce); }
+.onglets .sep { flex: none; align-self: center; font-size: .75rem; opacity: .7; padding: 0 4px; }
+
+main { max-width: 900px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 22px; }
+.cours h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.1; margin: 8px 0; color: var(--brun); }
+.cours h2 { font-size: 1.35rem; margin: 18px 0 6px; }
+.cours pre { background: var(--code-bg); color: var(--code-ink); padding: 12px 14px; border-radius: 10px; font: 14px/1.6 var(--mono); }
+.cours pre code { background: none; padding: 0; color: inherit; }
+.cours hr { display: none; }
+.titre-section { font-size: 1.3rem; font-weight: 800; margin: 10px 0 0; padding-top: 14px; border-top: 3px solid var(--brun); color: var(--brun); }
+
+/* Cartes */
+.carte { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.carte.defi { border: 2px solid var(--brun); }
+.carte.reussi { border: 2px solid var(--ok); }
+.carte h3 { margin: 0; font-size: 1.15rem; }
+.etoiles { font-size: .85rem; color: var(--muted); }
+.badge { font-size: .8rem; font-weight: 700; color: var(--ok); }
+.attendu { margin: 0; background: var(--brun-doux); border-radius: 8px; padding: 8px 12px; font: 13.5px/1.5 var(--mono); white-space: pre-wrap; }
+.attendu::before { content: "Ce qu'on doit obtenir :"; display: block; font: 600 12px var(--sans); color: var(--muted); margin-bottom: 2px; }
+.code-lu { margin: 0; background: var(--code-bg); color: var(--code-ink); border-radius: 10px; padding: 10px 12px; font: 14px/1.55 var(--mono); white-space: pre; overflow-x: auto; }
+textarea.editeur { width: 100%; min-height: 130px; resize: vertical; background: var(--code-bg); color: var(--code-ink); caret-color: var(--code-num);
+  font: 15px/1.6 var(--mono); border: 2px solid transparent; border-radius: 10px; padding: 12px; tab-size: 4; white-space: pre; overflow-x: auto; }
+textarea.editeur:focus { border-color: var(--brun); outline: none; }
+.symboles { display: flex; flex-wrap: wrap; gap: 6px; }
+.symboles button { font-family: var(--mono); padding: 6px 10px; min-height: 40px; min-width: 42px; font-size: .95rem; }
+.barre { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.statut { margin-left: auto; font-size: .85rem; color: var(--muted); }
+.console { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: 14px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; min-height: 2.4em; }
+.console:empty::before { content: "Le résultat s'affichera ici."; color: var(--muted); font-family: var(--sans); }
+.console .err { color: var(--ko); }
+.astuce { display: block; margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: var(--ko-doux); color: var(--ink); font-family: var(--sans); }
+.retour { border-radius: 10px; padding: 10px 12px; }
+.retour.ok { background: var(--ok-doux); }
+.retour.ko { background: var(--ko-doux); }
+.retour b { display: block; }
+.indices { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.indice { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--brun-doux); }
+.reponse { border: 2px dashed var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.mini { font-size: .88rem; color: var(--muted); }
+.choix { display: flex; flex-direction: column; gap: 8px; }
+.choix button { text-align: left; font-weight: 400; }
+.choix button.choisi { border-color: var(--brun); background: var(--brun-doux); font-weight: 700; }
+.saisie { display: flex; gap: 8px; flex-wrap: wrap; }
+.saisie input { flex: 1 1 200px; font: 16px var(--mono); padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+.accueil { display: flex; flex-direction: column; gap: 14px; }
+.accueil h2 { margin: 0; font-size: 1.8rem; color: var(--brun); }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.grille a { text-decoration: none; color: inherit; }
+.chap { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; height: 100%; }
+.chap .em { font-size: 2rem; }
+.chap .nom { font-weight: 800; font-size: 1.1rem; }
+.barre-prog { height: 8px; border-radius: 99px; background: var(--brun-doux); overflow: hidden; }
+.barre-prog i { display: block; height: 100%; background: var(--ok); }
+.note-box { background: var(--brun-doux); border-radius: 12px; padding: 14px; }
+.envoyer { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+@media (prefers-reduced-motion: no-preference) { .carte { transition: border-color .2s; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="top-row">
+      <h1>✈️ Python de voyage</h1>
+      <span class="etat" id="etat">Préparation du mode avion…</span>
+    </div>
+    <nav class="onglets" id="onglets" aria-label="Chapitres"></nav>
+  </div>
+</header>
+<main id="vue" aria-live="polite"></main>
+
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/skulpt.min.js"></script>
+<script src="vendor/skulpt-stdlib.js"></script>
+<script src="cours.js"></script>
+<script>
+{
+  const C = window.COURS.chapitres, AIDES = window.COURS.helpers;
+  const $ = (s, el = document) => el.querySelector(s);
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const LS = "voyage-";
+  const lire = (k) => { try { return localStorage.getItem(LS + k); } catch (e) { return null; } };
+  const ecrire = (k, v) => { try { localStorage.setItem(LS + k, v); } catch (e) {} };
+  const plain = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const nettoyer = (s) => s.replace(/[\u201C\u201D\u201E\u00AB\u00BB]/g, '"').replace(/[\u2018\u2019]/g, "'").replace(/[\u00A0\u202F]/g, " ").replace(/[\u2212\u2013\u2014]/g, "-").replace(/\t/g, "    ").replace(/\r\n?/g, "\n");
+  const exos = C.flatMap(c => c.items.filter(i => i.t === "exo").map(i => Object.assign({ chap: c.n }, i)));
+  marked.setOptions({ mangle: false, headerIds: false });
+
+  // ---------------------------------------------------------------- moteur Python (Skulpt, hors ligne)
+  let occupe = false;
+  function astuce(msg, code) {
+    const maj = code && code.match(/^\s*(For|If|Elif|Else|While|Print|Def|Return|Import|Class)\b/m);
+    if (maj) return "Ton clavier a mis une majuscule à « " + maj[1] + " ». En Python, il faut l'écrire en minuscules : « " + maj[1].toLowerCase() + " ».";
+    if (/TROP_DE_LIGNES|TimeLimit|time limit/i.test(msg)) return "J'ai arrêté ton programme : il tournait sans s'arrêter. C'est sûrement une boucle infinie 🔁 Est-ce que la variable de ta condition change à chaque tour ?";
+    if (/IndentationError|unexpected indent|expected an indented block|unindent/i.test(msg)) return "Problème de décalage : les lignes dans une boucle, un if, une fonction ou une classe sont décalées de 4 espaces de plus.";
+    if (/SyntaxError/i.test(msg)) return "Erreur d'écriture : as-tu oublié les deux-points « : » à la fin du def, for, while, if ou class ? Une ligne mal décalée ? Une parenthèse ou un guillemet pas fermé ?";
+    let m = msg.match(/NameError: name '(\w+)'/);
+    if (m && ["time", "math", "random"].includes(m[1])) return "Tu utilises le module « " + m[1] + " » sans l'avoir importé : ajoute import " + m[1] + " tout en haut.";
+    if (m) return "Python ne connaît pas « " + m[1] + " ». Vérifie l'orthographe (majuscules comprises), et qu'il est créé avant d'être utilisé.";
+    if (/KeyError/.test(msg)) return "Cette clé n'existe pas dans le dictionnaire. Vérifie l'orthographe, majuscules comprises.";
+    if (/IndexError/.test(msg)) return "Tu demandes une case qui n'existe pas. Les indices commencent à 0, et la dernière case est à len(...) - 1.";
+    if (/ZeroDivisionError/.test(msg)) return "Division par zéro : c'est impossible, même pour Python 😅";
+    if (/TypeError/.test(msg) && /argument/.test(msg)) return "Mauvais nombre de valeurs données à une fonction ou une méthode. Pour une méthode, as-tu oublié self ?";
+    if (/TypeError/.test(msg) && /str/.test(msg)) return "Tu mélanges du texte et des nombres.";
+    return "";
+  }
+  function executer(code, { reel, surSortie, limite }) {
+    let out = "", lignes = 0;
+    Sk.configure({
+      __future__: Sk.python3,
+      output: (t) => { out += t; lignes++; if (lignes > 400 || out.length > 60000) throw new Error("TROP_DE_LIGNES"); if (surSortie) surSortie(t); },
+      read: (f) => { if (Sk.builtinFiles === undefined || Sk.builtinFiles.files[f] === undefined) throw "Fichier introuvable : " + f; return Sk.builtinFiles.files[f]; },
+      execLimit: limite || 5000, yieldLimit: 100,
+      inputfunTakesPrompt: true, inputfun: () => Promise.resolve(""),
+    });
+    try { Sk.sysmodules = new Sk.builtin.dict([]); } catch (e) {}
+    return Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code, true))
+      .then(() => ({ out }), (e) => ({ out, err: e && e.toString ? e.toString() : String(e) }));
+  }
+  const PRELUDE = "import time as __t; __dormi = [0]; __t.sleep = lambda s: __dormi.__setitem__(0, __dormi[0] + s)\n";
+
+  // ---------------------------------------------------------------- éditeur
+  function editeur(valeur, id) {
+    const ta = el("textarea", "editeur"); ta.value = valeur; ta.id = id; ta.spellcheck = false;
+    ["autocapitalize", "autocomplete", "autocorrect"].forEach(a => ta.setAttribute(a, "off"));
+    ta.style.minHeight = Math.max(6, valeur.split("\n").length + 1) * 1.6 + 1.6 + "em";
+    ta.addEventListener("input", () => { const c = nettoyer(ta.value); if (c !== ta.value) { const p = ta.selectionStart; ta.value = c; ta.setSelectionRange(p, p); } });
+    ta.addEventListener("keydown", (e) => {
+      if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); ta.dispatchEvent(new Event("input")); }
+      else if (e.key === "Enter" && !e.isComposing) {
+        const av = ta.value.slice(0, ta.selectionStart), li = av.slice(av.lastIndexOf("\n") + 1);
+        let ind = (li.match(/^ */) || [""])[0]; if (/:\s*(#.*)?$/.test(li)) ind += "    ";
+        e.preventDefault(); ta.setRangeText("\n" + ind, ta.selectionStart, ta.selectionEnd, "end"); ta.dispatchEvent(new Event("input"));
+      }
+    });
+    const sym = el("div", "symboles");
+    [":", "(", ")", "[", "]", "{", "}", '"', "=", "==", "<=", "!=", "_", "self", "return"].forEach(t => {
+      const b = el("button", "", t); b.type = "button"; b.setAttribute("aria-label", "Insérer " + t);
+      b.addEventListener("mousedown", e => e.preventDefault());
+      b.addEventListener("click", () => { ta.focus(); ta.setRangeText(t, ta.selectionStart, ta.selectionEnd, "end"); ta.dispatchEvent(new Event("input")); });
+      sym.appendChild(b);
+    });
+    return { ta, sym };
+  }
+  function lancer(ta, cons, btn) {
+    if (occupe) return; occupe = true;
+    document.querySelectorAll("button.plein, button.vert").forEach(b => b.disabled = true);
+    cons.textContent = "";
+    const code = nettoyer(ta.value); ta.value = code;
+    executer(code, { reel: true, limite: 20000, surSortie: (t) => cons.appendChild(document.createTextNode(t)) }).then(r => {
+      if (r.err) {
+        const e = el("span", "err", (cons.textContent ? "\n" : "") + "Erreur : " + r.err); cons.appendChild(e);
+        const a = astuce(r.err, code); if (a) cons.appendChild(el("span", "astuce", "💡 " + a));
+      } else if (!cons.textContent) cons.appendChild(el("span", "mini", "(Ton programme n'a rien affiché.)"));
+    }).finally(() => { occupe = false; document.querySelectorAll("button.plein, button.vert").forEach(b => b.disabled = false); });
+  }
+
+  // ---------------------------------------------------------------- vérification d'un exercice
+  async function verifier(ex, code) {
+    if (/___/.test(code)) return { ok: false, msg: "Il reste des trous ___ à remplir : remplace chaque ___ par le bon code." };
+    if (!code.split("\n").some(l => l.trim() && !l.trim().startsWith("#"))) return { vide: true, msg: "Écris d'abord ton code 🙂" };
+    const reg = ex.regles || {};
+    const maj = astuce("", code); if (maj && /majuscule/.test(maj)) return { ok: false, msg: maj };
+    for (const [m, msg] of reg.oblige || []) if (!new RegExp(m).test(code)) return { ok: false, msg };
+    for (const [m, msg] of reg.interdit || []) if (new RegExp(m).test(code)) return { ok: false, msg };
+    for (const [m, n, msg] of reg.interdit_n || []) if ((code.match(new RegExp(m, "g")) || []).length > n) return { ok: false, msg };
+    const nbLignes = code.split("\n").length;
+    const test = ex.test ? "\n" + AIDES + "\n__res = " + ex.test + "\nprint('§§OK' if __res is None else '§§KO ' + str(__res))\n" : "";
+    const r = await executer(PRELUDE + code + test, { limite: 4000 });
+    if (r.err) {
+      const ln = +((r.err.match(/on line (\d+)/) || [])[1] || 0) - 1;
+      if (ln > nbLignes) return { ok: false, msg: "Ton code a planté pendant mon test : " + r.err.replace(/ on line \d+/, "").replace(/^Exception: /, "") + " " + astuce(r.err, code) };
+      return { ok: false, msg: (astuce(r.err, code) || "Ton programme a une erreur : " + r.err) + (ln > 0 ? " (regarde la ligne " + ln + ")" : "") };
+    }
+    if (ex.test) {
+      const res = r.out.split("\n").find(l => l.startsWith("§§"));
+      if (!res) return { ok: false, msg: "Je n'ai pas réussi à tester ton code." };
+      if (res.startsWith("§§KO")) return { ok: false, msg: res.slice(5) };
+    }
+    const L = r.out.split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("§§"));
+    const s = ex.sortie;
+    if (s) {
+      if (s.contient && !L.some(l => plain(l).includes(s.contient))) return { ok: false, msg: s.contient === "wouf wouf" ? "Rien ne s'affiche : la fonction est définie, mais elle n'est pas appelée. Écris son nom avec des parenthèses." : "Je ne vois pas « " + s.contient + " » dans ce que ton programme affiche." };
+      if (s.dernier && (L[L.length - 1] || "") !== s.dernier) return { ok: false, msg: s.msg };
+      if (s.nombre !== undefined) { const n = (r.out.replace(/§§.*/g, "").match(/-?\d+(\.\d+)?(e-?\d+)?/g) || []).map(Number); if (!n.length || Math.abs(n[n.length - 1] - s.nombre) > 1e-6) return { ok: false, msg: s.msg + (n.length ? " (Ton programme affiche " + n[n.length - 1] + ".)" : "") }; }
+      if (s.lignes) { const fin = L.slice(-s.lignes.length); if (fin.map(plain).join("|") !== s.lignes.map(plain).join("|")) return { ok: false, msg: "J'attendais :\n" + s.lignes.join("\n") + "\n\nTon programme affiche :\n" + (fin.join("\n") || "rien") }; }
+      if (s.compte) for (const [mot, n] of Object.entries(s.compte)) { const k = L.filter(l => plain(l) === plain(mot)).length; if (k !== n) return { ok: false, msg: "« " + mot + " » doit s'afficher " + n + " fois, et il s'affiche " + k + " fois." }; }
+    }
+    return { ok: true };
+  }
+
+  // ---------------------------------------------------------------- composants
+  function carteExemple(code, id) {
+    const c = el("div", "carte"); const { ta, sym } = editeur(code, id);
+    const barre = el("div", "barre"); const b = el("button", "plein", "▶ Lancer"); b.type = "button";
+    const r = el("button", "", "Remettre l'exemple"); r.type = "button"; r.addEventListener("click", () => { ta.value = code; });
+    barre.append(b, r); const cons = el("div", "console"); b.addEventListener("click", () => lancer(ta, cons, b));
+    c.append(ta, sym, barre, cons); return c;
+  }
+  function retour(box, ok, titre, texte) { box.hidden = false; box.className = "retour " + (ok ? "ok" : "ko"); box.textContent = ""; box.append(el("b", "", titre), el("div", "", texte)); box.lastChild.style.whiteSpace = "pre-wrap"; }
+  function carteChoix(it, note) {
+    const c = el("div", "carte"); c.append(el("div", "", ""));
+    c.firstChild.innerHTML = marked.parseInline((note ? "" : "🤝 ") + it.texte);
+    if (it.code) c.append(el("pre", "code-lu", it.code));
+    const z = el("div", "choix"), box = el("div", "retour"); box.hidden = true;
+    const deja = lire("qcm-" + it.id);
+    it.choix.forEach(([k, v]) => {
+      const b = el("button", "", k + ") " + v.replace(/`/g, "")); b.type = "button";
+      b.addEventListener("click", () => {
+        [...z.children].forEach(x => x.classList.remove("choisi")); b.classList.add("choisi");
+        if (note && !lire("qcm-" + it.id)) ecrire("qcm-" + it.id, k);
+        retour(box, k === it.bonne, k === it.bonne ? "✅ Bonne réponse !" : "❌ Ce n'est pas ça" + (note ? ". La bonne réponse était « " + it.bonne + " »." : ", essaie encore !"), it.expl + (note && lire("qcm-" + it.id) !== k ? "\n(C'est ta première réponse qui compte pour la note.)" : ""));
+      });
+      z.appendChild(b);
+    });
+    c.append(z, box);
+    if (note && deja) { const b = [...z.children][it.choix.findIndex(x => x[0] === deja)]; if (b) b.classList.add("choisi"); c.append(el("p", "mini", "Déjà répondu : « " + deja + " »")); }
+    return c;
+  }
+  function carteTrou(it) {
+    const c = el("div", "carte"); const t = el("div"); t.innerHTML = marked.parseInline("🤝 " + it.texte); c.append(t, el("pre", "code-lu", it.code));
+    const f = el("form", "saisie"); const inp = el("input"); inp.id = "trou-" + it.id; inp.placeholder = "ce qui va dans le trou ___";
+    ["autocapitalize", "autocomplete", "autocorrect", "spellcheck"].forEach(a => inp.setAttribute(a, "off"));
+    const ok = el("button", "vert", "✔ Vérifier"); ok.type = "submit"; f.append(inp, ok);
+    const box = el("div", "retour"); box.hidden = true; let essais = 0;
+    f.addEventListener("submit", (e) => {
+      e.preventDefault(); const r = nettoyer(inp.value).replace(/\s+/g, "").toLowerCase();
+      if (!r) return retour(box, false, "✍️", "Écris ta réponse dans la case.");
+      if (it.bonnes.some(b => b.replace(/\s+/g, "").toLowerCase() === r)) return retour(box, true, "✅ Bravo, c'est juste !", it.bravo);
+      essais++; const sp = (it.erreurs || []).find(([m]) => new RegExp(m).test(r));
+      let msg = sp ? sp[1] : "Ce n'est pas encore ça. Relis bien le code.";
+      if (essais >= 2 && it.aide) msg += "\n💡 Coup de pouce : " + it.aide;
+      if (essais >= 4) msg += "\n🙂 La réponse était : " + it.bonnes[0];
+      retour(box, false, "❌ Pas tout à fait… essaie encore !", msg);
+    });
+    c.append(f, box); return c;
+  }
+  function carteExo(it, majProg) {
+    const c = el("div", "carte" + (it.stars === "🔥" ? " defi" : "")); c.id = "exo-" + it.id;
+    const tete = el("div", "barre"); tete.append(el("h3", "", "Exercice " + it.id + " — " + it.titre), el("span", "etoiles", it.stars));
+    const badge = el("span", "badge", "✅ Réussi"); badge.hidden = !lire("ok-" + it.id); tete.append(badge);
+    const en = el("div"); en.innerHTML = marked.parse(it.enonce);
+    c.append(tete, en); if (it.attendu) c.append(el("pre", "attendu", it.attendu));
+    const ids = el("div", "indices"); let vus = 0; const hb = el("button", "", ""); hb.type = "button";
+    const lbl = () => hb.textContent = "💡 Indice " + (vus + 1) + " sur " + it.indices.length; lbl();
+    hb.addEventListener("click", () => { const p = el("p", "indice", "Indice " + (vus + 1) + " : " + it.indices[vus]); ids.insertBefore(p, hb); vus++; if (vus >= it.indices.length) hb.hidden = true; else lbl(); });
+    ids.append(hb); c.append(ids);
+    const depart = it.depart || "";
+    const { ta, sym } = editeur(lire("code-" + it.id) ?? depart, "code-" + it.id);
+    if (!depart) ta.placeholder = "# Écris ton code ici";
+    const st = el("span", "statut");
+    ta.addEventListener("input", () => { ecrire("code-" + it.id, ta.value); st.textContent = "Enregistré sur l'iPad"; });
+    const barre = el("div", "barre"); const bl = el("button", "plein", "▶ Lancer"); bl.type = "button";
+    const bv = el("button", "vert", "✔ Vérifier"); bv.type = "button"; barre.append(bl, bv);
+    if (depart) { const br = el("button", "", "Recommencer"); br.type = "button"; br.addEventListener("click", () => { ta.value = depart; ecrire("code-" + it.id, depart); }); barre.append(br); }
+    barre.append(st);
+    const box = el("div", "retour"); box.hidden = true; const cons = el("div", "console");
+    const rep = el("div", "reponse");
+    const rendre = () => {
+      rep.textContent = ""; rep.append(el("b", "", "📖 Mode réponse"));
+      if (lire("sol-" + it.id)) {
+        rep.append(el("pre", "code-lu", it.solution)); const ol = el("ol"); it.expl.forEach(x => ol.append(el("li", "", x))); rep.append(ol);
+        rep.append(el("p", "mini", "Maintenant, efface ton code et réécris la solution sans la regarder, puis vérifie. C'est en l'écrivant toi-même que tu retiens !"));
+      } else if (!lire("essai-" + it.id)) rep.append(el("p", "mini", "🔒 La réponse se débloque après ton premier essai avec « ✔ Vérifier »."));
+      else {
+        const b = el("button", "", "Voir la réponse"); b.type = "button";
+        b.addEventListener("click", () => {
+          b.remove(); const q = el("div", "barre"); q.append(el("span", "", "Tu es sûr ? As-tu essayé les indices ?"));
+          const oui = el("button", "", "Oui, montre-moi"); oui.type = "button"; oui.addEventListener("click", () => { ecrire("sol-" + it.id, "1"); rendre(); });
+          const non = el("button", "", "Non, je réessaie 💪"); non.type = "button"; non.addEventListener("click", rendre);
+          q.append(oui, non); rep.append(q);
+        });
+        rep.append(b);
+      }
+    };
+    bl.addEventListener("click", () => lancer(ta, cons, bl));
+    bv.addEventListener("click", async () => {
+      if (occupe) return; occupe = true; bv.disabled = true; retour(box, true, "⏳", "Je vérifie ton programme…");
+      const code = nettoyer(ta.value); ta.value = code; ecrire("code-" + it.id, code);
+      let r; try { r = await verifier(it, code); } catch (e) { r = { ok: false, msg: "Erreur pendant la vérification : " + e }; }
+      occupe = false; bv.disabled = false;
+      if (r.vide) return retour(box, false, "✍️", r.msg);
+      ecrire("essai-" + it.id, "1"); rendre();
+      if (r.ok) { ecrire("ok-" + it.id, "1"); badge.hidden = false; c.classList.add("reussi"); retour(box, true, "✅ Bravo, c'est juste !", it.stars === "🔥" ? "🔥 Défi relevé ! Tu peux être fier de toi." : "Ton programme fait exactement ce qu'il faut."); }
+      else retour(box, false, "❌ Pas encore… mais tu progresses !", r.msg);
+      majProg();
+    });
+    if (lire("ok-" + it.id)) c.classList.add("reussi");
+    rendre(); c.append(ta, sym, barre, box, cons, rep); return c;
+  }
+  function carteBilan(ch) {
+    const c = el("div", "note-box"); const b = el("button", "plein", "📋 Voir ma note du chapitre " + ch.n); b.type = "button"; const out = el("div");
+    b.addEventListener("click", () => {
+      const qs = ch.items.filter(i => i.t === "qcm"), ex = ch.items.filter(i => i.t === "exo");
+      const manque = qs.filter(q => !lire("qcm-" + q.id));
+      out.textContent = "";
+      if (manque.length) { out.append(el("p", "", "✋ Réponds d'abord à toutes les questions du QCM.")); return; }
+      const ptsQ = qs.filter(q => lire("qcm-" + q.id) === q.bonne).length, nbEx = ex.filter(e => lire("ok-" + e.id)).length;
+      const note = Math.round(20 * (ptsQ / qs.length) * 0.5 + 20 * (nbEx / ex.length) * 0.5);
+      out.append(el("p", "", "QCM : " + ptsQ + " / " + qs.length + " · Exercices réussis : " + nbEx + " / " + ex.length), el("p", "", "👉 Note : " + note + " / 20"));
+      out.lastChild.style.cssText = "font-size:1.3rem;font-weight:800";
+      out.append(el("p", "", note >= 16 ? "🏆 Excellent ! Passe au chapitre suivant." : note >= 10 ? "👍 Bien ! Refais les exercices ratés avant de continuer." : "💪 Ce chapitre n'est pas encore acquis, et c'est normal. Relis le cours et refais les exercices."));
+    });
+    c.append(b, out); return c;
+  }
+
+  // ---------------------------------------------------------------- vues
+  function progression(n) { const ex = exos.filter(e => !n || e.chap === n); return [ex.filter(e => lire("ok-" + e.id)).length, ex.length]; }
+  function onglets(actif) {
+    const nav = $("#onglets"); nav.textContent = "";
+    const a0 = el("a", actif === "accueil" ? "actif" : "", "🏠 Accueil"); a0.href = "#accueil"; nav.append(a0);
+    nav.append(el("span", "sep", "Aller ✈️"));
+    C.forEach(ch => {
+      if (ch.voyage === "retour" && !nav.querySelector(".sep.retour")) { const s = el("span", "sep retour", "Retour 🏠"); nav.append(s); }
+      const [ok, tot] = progression(ch.n); const a = el("a", actif === "ch" + ch.n ? "actif" : "", ch.emoji + " " + ch.n + ". " + ch.titre + (ok ? " · " + ok + "/" + tot : "")); a.href = "#ch" + ch.n; nav.append(a);
+    });
+  }
+  function accueil() {
+    const v = $("#vue"); v.textContent = ""; onglets("accueil");
+    const a = el("section", "accueil"); a.append(el("h2", "", "Bon voyage ! 🦒"));
+    const p = el("div"); p.innerHTML = marked.parse("Tout marche **sans internet**. Chaque chapitre contient : un **cours**, des **exemples** à lancer ▶, des questions **🤝 On le fait ensemble**, **5 exercices** corrigés automatiquement (avec indices et réponses), puis un **QCM** et ta **note**.\n\n**Conseil pour l'avion :** 45 minutes de travail, puis 10 minutes de pause. Réussis au moins 3 exercices par chapitre avant de passer au suivant.");
+    a.append(p);
+    [["aller", "✈️ Aller : Paris → Kenya"], ["retour", "🏠 Retour : Kenya → Paris"]].forEach(([k, t]) => {
+      a.append(el("div", "titre-section", t)); const g = el("div", "grille");
+      C.filter(c => c.voyage === k).forEach(ch => {
+        const [ok, tot] = progression(ch.n); const l = el("a"); l.href = "#ch" + ch.n; const d = el("div", "chap");
+        const bp = el("div", "barre-prog"); const i = el("i"); i.style.width = (100 * ok / tot) + "%"; bp.append(i);
+        d.append(el("span", "em", ch.emoji), el("span", "nom", "Chapitre " + ch.n + " · " + ch.titre), el("span", "mini", ok + " / " + tot + " exercices réussis"), bp);
+        l.append(d); g.append(l);
+      });
+      a.append(g);
+    });
+    const env = el("div", "envoyer"); env.append(el("b", "", "Au retour : envoie ton travail à Claude"), el("p", "mini", "Copie tout ton code, puis colle-le dans la conversation avec le mot « corrige »."));
+    const b = el("button", "plein", "Copier tout mon code"); b.type = "button"; const msg = el("span", "mini"); const zone = el("textarea", "editeur"); zone.hidden = true; zone.readOnly = true; zone.id = "export";
+    b.addEventListener("click", () => {
+      const txt = exos.map(e => "# ===== " + e.id + " " + e.titre + (lire("ok-" + e.id) ? " (✅)" : lire("essai-" + e.id) ? " (❌)" : "") + (lire("sol-" + e.id) ? " (📖 réponse vue)" : "") + " =====\n" + ((lire("code-" + e.id) || "").trim() || "# (pas encore fait)")).join("\n\n");
+      const secours = () => { zone.hidden = false; zone.value = txt; zone.focus(); zone.select(); msg.textContent = "Sélectionne le texte et copie-le."; };
+      try { navigator.clipboard.writeText(txt).then(() => msg.textContent = "Copié ✓", secours); } catch (e) { secours(); }
+    });
+    const [ok, tot] = progression(); env.append(el("p", "", "Exercices réussis en tout : " + ok + " / " + tot), b, msg, zone); a.append(env);
+    v.append(a); window.scrollTo(0, 0);
+  }
+  function chapitre(n) {
+    const ch = C.find(c => c.n === n); if (!ch) return accueil();
+    const v = $("#vue"); v.textContent = ""; onglets("ch" + n);
+    const majProg = () => onglets("ch" + n);
+    let ensembleFait = false, exosFait = false, qcmFait = false, ex = 0;
+    ch.items.forEach((it, k) => {
+      if (it.t === "md") {
+        const txt = it.v.replace(/^---\s*/, "");
+        if (/^## 🤝/.test(txt)) { v.append(el("div", "titre-section", "🤝 On le fait ensemble")); return; }
+        if (/^## 🎯/.test(txt)) { v.append(el("div", "titre-section", "🎯 Exercices")); return; }
+        if (/^## 📝/.test(txt)) { v.append(el("div", "titre-section", "📝 QCM du chapitre")); return; }
+        if (/^### 📋/.test(txt)) return;
+        const d = el("div", "cours"); d.innerHTML = marked.parse(txt); v.append(d);
+      } else if (it.t === "ex") v.append(carteExemple(it.v, "ex-" + n + "-" + (ex++)));
+      else if (it.t === "choix") v.append(carteChoix(it, false));
+      else if (it.t === "trou") v.append(carteTrou(it));
+      else if (it.t === "exo") v.append(carteExo(it, majProg));
+      else if (it.t === "qcm") v.append(carteChoix(it, true));
+      else if (it.t === "bilan") v.append(carteBilan(ch));
+    });
+    const suiv = C.find(c => c.n === n + 1);
+    if (suiv) { const a = el("a", "", "Chapitre suivant : " + suiv.emoji + " " + suiv.titre + " →"); a.href = "#ch" + suiv.n; a.style.cssText = "font-weight:700;color:var(--brun)"; v.append(a); }
+    window.scrollTo(0, 0);
+  }
+  function route() { const h = location.hash.replace("#", ""); const m = h.match(/^ch(\d+)$/); if (m) chapitre(+m[1]); else accueil(); }
+  window.addEventListener("hashchange", route); route();
+
+  // ---------------------------------------------------------------- hors ligne
+  const etat = $("#etat");
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(async () => {
+      const ok = await caches.open("python-voyage-v2").then(c => c.match("vendor/skulpt-stdlib.js")).catch(() => null);
+      etat.textContent = ok ? "✅ Prête pour le mode avion" : "⏳ Téléchargement pour le mode avion…"; if (ok) etat.classList.add("pret");
+      if (!ok) setTimeout(async () => { const ok2 = await caches.open("python-voyage-v2").then(c => c.match("vendor/skulpt-stdlib.js")).catch(() => null); if (ok2) { etat.textContent = "✅ Prête pour le mode avion"; etat.classList.add("pret"); } }, 4000);
+    }).catch(() => { etat.textContent = "⚠️ Mode avion indisponible ici"; });
+  } else etat.textContent = navigator.onLine ? "En ligne" : "Hors ligne";
+}
+</script>
+</body>
+</html>
