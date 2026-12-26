@@ -437,8 +437,8 @@ textarea.editeur:focus { border-color: var(--brun); outline: none; }
       const ok = await caches.open("python-voyage-v2").then(c => c.match("vendor/skulpt-stdlib.js")).catch(() => null);
       etat.textContent = ok ? "✅ Prête pour le mode avion" : "⏳ Téléchargement pour le mode avion…"; if (ok) etat.classList.add("pret");
       if (!ok) setTimeout(async () => { const ok2 = await caches.open("python-voyage-v2").then(c => c.match("vendor/skulpt-stdlib.js")).catch(() => null); if (ok2) { etat.textContent = "✅ Prête pour le mode avion"; etat.classList.add("pret"); } }, 4000);
-    }).catch(() => { etat.textContent = "⚠️ Mode avion indisponible ici"; });
-  } else etat.textContent = navigator.onLine ? "En ligne" : "Hors ligne";
+    }).catch(() => { etat.textContent = "🌐 Version en ligne"; });
+  } else etat.textContent = "🌐 Version en ligne";
 }
 </script>
 </body>
